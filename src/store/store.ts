@@ -1,0 +1,73 @@
+import { makeAutoObservable } from "mobx";
+import AuthService from "../services/AuthService";
+import { CreateAdmin } from "@/models/CreateAdmin";
+import { CreateParticipant } from "@/models/CreateParticipant";
+import axios from "axios";
+import { AuthResponse } from "@/models/response/AuthResponse";
+import { API_URL } from "../http";
+// import Cookies from 'js-cookie'
+
+export default class Store {
+    user = {} as string;
+    isAuth = false;
+
+    constructor() {
+        makeAutoObservable(this)
+    }
+
+    setAuth(bool: boolean) {
+        this.isAuth = bool;   
+    }
+
+    setUser(user: string) {
+        this.user = user
+    }
+
+    async login(username:string, password: string) {
+        try {
+            const response = await AuthService.login(username, password);
+            console.log(response)
+            localStorage.setItem('token', response.data.access_token)
+            this.setAuth(true)
+            console.log(this.isAuth)
+            this.setUser(response.data.username)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async registrationAdmin(admin: CreateAdmin) {
+        try {
+            const response = await AuthService.registrationAdmin(admin);
+            console.log(response)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async registrationParticipant(participant: CreateParticipant) {
+        try {
+            const response = await AuthService.registrationParticipant(participant);
+            console.log(response)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async checkAuth() {
+        try {
+            // const response = await AuthService.refresh()
+            const token = ''
+            console.log(token)
+            const response = await axios.post<AuthResponse>(`${API_URL}/user/refresh`,  { params: {
+                refresh_token: {token}
+            }, withCredentials: true})
+            console.log(response)
+            localStorage.setItem('token', response.data.access_token)
+            this.setAuth(true)
+            this.setUser(response.data.username)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+}
