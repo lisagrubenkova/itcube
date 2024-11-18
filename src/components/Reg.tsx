@@ -40,15 +40,6 @@ const Reg: FC = () => {
       })
     
       const submit: SubmitHandler<CreateParticipant> = (data) => {
-        
-        // console.log(JSON.stringify(data));
-        // await axios.post(`${API_URL}/user/registration/participant`, data, {withCredentials: true} )
-        //   .then(function (response) {
-        //     console.log(response.data.url_bot);
-        //   })
-        //   .catch(function (error) {
-        //     console.log(error);
-        //   });
         store.registrationParticipant(data)
         navigate('/boturl')
       }
@@ -62,7 +53,6 @@ const Reg: FC = () => {
                 <Input {...register('phone_number', {required: 'Введите номер телефона'})}/>
             </Field>
             <Field label='Дата рождения'>
-                {/* <Input {...register('date_of_birth', {required: true})}/> */}
                 <input type='date' {...register('date_of_birth', {required: true})}/>
             </Field>
             <Field label='Ник в Телеграме'>

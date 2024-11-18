@@ -7,6 +7,7 @@ import NavBar from "./components/NavBar"
 import AppRouter from "./components/AppRouter"
 import { BrowserRouter } from "react-router-dom"
 import { observer } from "mobx-react-lite"
+import Menu from "./components/Menu"
 // import Reg from "./components/Reg"
 
 function App() {
@@ -17,10 +18,10 @@ function App() {
     if (localStorage.getItem('token')) {
       store.checkAuth()
     }
-  }, [])
+  }, [store])
   return (
     <BrowserRouter>
-    <NavBar/>
+    {store.isAuth ? <Menu/> : <NavBar/>}
      <AppRouter/>
      </BrowserRouter>
   )

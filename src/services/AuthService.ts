@@ -15,11 +15,10 @@ export default class AuthService {
     }
 
     static async registrationParticipant(participant: CreateParticipant): Promise<AxiosResponse<RegResponse>> {
-        console.log(participant)
         return $api.post('/user/registration/participant', participant)
     }
 
-    // static async refresh() {
-    //     return axios.post<AuthResponse>('http://localhost:8000/user/refresh')
-    // }
+    static async logout(): Promise<void> {
+        return $api.post('/user/logout')
+    }
 }

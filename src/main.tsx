@@ -15,13 +15,14 @@ export const Context = createContext<State>({
 })
 
 createRoot(document.getElementById('root')!).render(
-  <Context.Provider value={{
+  <StrictMode>
+    <Context.Provider value={{
     store
   }}>
-  <StrictMode>
     <Provider>
     <App />
     </Provider>
+    </Context.Provider>
   </StrictMode>
-  </Context.Provider>,
+  ,
 )

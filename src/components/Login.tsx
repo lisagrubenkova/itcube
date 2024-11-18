@@ -9,6 +9,8 @@ import { Context } from '../main'
 // import { API_URL } from '../http/index';
 import { CreateAdmin } from '@/models/CreateAdmin';
 import { PasswordInput } from './ui/password-input';
+import { useNavigate } from 'react-router-dom';
+
 
 const style = {
     display: 'flex',
@@ -19,6 +21,7 @@ const style = {
 
 const Login = () => {
     const {store} = useContext(Context)
+    const navigate = useNavigate()
     const {
         register,
         handleSubmit,
@@ -33,6 +36,7 @@ const Login = () => {
         //     console.log(error);
         //   });
         store.login(data.username, data.password)
+        navigate('/user/me')
       }
   return (
     <Box>

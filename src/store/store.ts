@@ -5,7 +5,8 @@ import { CreateParticipant } from "@/models/CreateParticipant";
 import axios from "axios";
 import { AuthResponse } from "@/models/response/AuthResponse";
 import { API_URL } from "../http";
-// import Cookies from 'js-cookie'
+import UserService from "../services/UserService";
+import { UpdateUser } from "@/models/UpdateUser";
 
 export default class Store {
     user = {} as string;
@@ -29,7 +30,6 @@ export default class Store {
             console.log(response)
             localStorage.setItem('token', response.data.access_token)
             this.setAuth(true)
-            console.log(this.isAuth)
             this.setUser(response.data.username)
         } catch (e) {
             console.log(e.response?.data?.message)
@@ -54,14 +54,48 @@ export default class Store {
         }
     }
 
+    async getUserInfo(id: string, event: boolean) {
+        try {
+            const response = await UserService.getUserInfo(id, event);
+            console.log(response)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async updateUser(id: string, user: UpdateUser) {
+        try {
+            const response = await UserService.updateUser(id, user);
+            console.log(response)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async deleteUser(id: string) {
+        try {
+            const response = await UserService.deleteUser(id);
+            console.log(response)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
+    async logout() {
+        try {
+            const response = await AuthService.logout();
+            console.log(response);
+            localStorage.removeItem('token');
+            this.setAuth(false);
+            this.setUser({} as string)
+        } catch (e) {
+            console.log(e.response?.data?.message)
+        }
+    }
+
     async checkAuth() {
         try {
-            // const response = await AuthService.refresh()
-            const token = ''
-            console.log(token)
-            const response = await axios.post<AuthResponse>(`${API_URL}/user/refresh`,  { params: {
-                refresh_token: {token}
-            }, withCredentials: true})
+            const response = await axios.post<AuthResponse>(`${API_URL}/user/refresh`,  {}, { withCredentials: true})
             console.log(response)
             localStorage.setItem('token', response.data.access_token)
             this.setAuth(true)
