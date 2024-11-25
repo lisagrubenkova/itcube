@@ -6,13 +6,13 @@ const NavBar = () => {
     <Box bg="lavender" w="100%" p="4" marginBottom="6">
         <Flex justify="flex-end" spaceX="4">
         <Button>
-            <Link to="/user/login">Войти</Link>
+            <Link to="/login">Войти</Link>
         </Button>
         <Button>
-            <Link to="user/registration/admin">Зарегистрироваться (админ)</Link>
+            <Link to="/registration/admin">Зарегистрироваться (админ)</Link>
         </Button>       
         <Button>
-            <Link to="user/registration/participant">Зарегистрироваться (пользователь)</Link>
+            <Link to="/registration/participant">Зарегистрироваться (пользователь)</Link>
         </Button>  
         </Flex>
     </Box>

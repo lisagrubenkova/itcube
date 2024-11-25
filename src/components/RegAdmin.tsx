@@ -35,21 +35,12 @@ const RegAdmin = () => {
         //     console.log(error);
         //   });
         store.registrationAdmin(data)
-        navigate('/user/login')
+        navigate('/login')
       }
   return (
     <Box>
         <form onSubmit={handleSubmit(submit)} style={style}>
             <VStack gap="1" w="50%">
-            <Field label='Номер телефона'>
-                <Input {...register('phone_number', {required: true})}/>
-            </Field>
-            <Field label='Дата рождения'>
-                <input type='date' {...register('date_of_birth', {required: true})}/>
-            </Field>
-            <Field label='Ник в Телеграме'>
-                <Input {...register('tg_username', {required: true})}/>
-            </Field>
             <Field label='Имя'>
                 <Input {...register('username', {required: true})}/>
             </Field>

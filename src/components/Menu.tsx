@@ -7,7 +7,15 @@ const Menu = () => {
     const {store} = useContext(Context)
   return (
     <Box bg="lavender" w="100%" p="4" marginBottom="6">
-        <Flex justify="flex-end" spaceX="4">
+        <Flex justify="space-between">
+        <Flex justify="space-between">
+        <Button variant="ghost">
+            <Link to="/users">Участники</Link>
+        </Button>
+        <Button variant="ghost">
+          Мероприятия
+        </Button>
+        </Flex>
         <Button onClick={() => store.logout()}>
             <Link to="/user/login">Выйти</Link>
         </Button>
