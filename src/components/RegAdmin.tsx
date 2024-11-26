@@ -5,8 +5,6 @@ import {SubmitHandler, useForm} from 'react-hook-form'
 import {useContext } from 'react';
 import { observer } from 'mobx-react-lite'
 import { Context } from '../main'
-// import axios from 'axios';
-// import { API_URL } from '../http/index';
 import { CreateAdmin } from '@/models/CreateAdmin';
 import { useNavigate } from 'react-router-dom';
 import { PasswordInput } from './ui/password-input';
@@ -27,13 +25,6 @@ const RegAdmin = () => {
       } = useForm<CreateAdmin>()
     
       const submit: SubmitHandler<CreateAdmin> = (data) => {
-        // await axios.post(`${API_URL}/user/registration/participant`, data, {withCredentials: true} )
-        //   .then(function (response) {
-        //     console.log(response.data.url_bot);
-        //   })
-        //   .catch(function (error) {
-        //     console.log(error);
-        //   });
         store.registrationAdmin(data)
         navigate('/login')
       }

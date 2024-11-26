@@ -13,11 +13,11 @@ const Menu = () => {
             <Link to="/users">Участники</Link>
         </Button>
         <Button variant="ghost">
-          Мероприятия
+        <Link to="/events">Мероприятия</Link>
         </Button>
         </Flex>
         <Button onClick={() => store.logout()}>
-            <Link to="/user/login">Выйти</Link>
+            <Link to="login">Выйти</Link>
         </Button>
         </Flex>
     </Box>

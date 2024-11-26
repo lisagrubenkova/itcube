@@ -6,6 +6,5 @@ export interface CreateParticipant {
     second_name: string | null;
     first_name: string;
     last_name: string;
-    is_vip: boolean | null;
     place_of_study_or_work: string;
 }

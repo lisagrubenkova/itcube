@@ -4,26 +4,13 @@ import { Field } from './ui/field';
 import {SubmitHandler, useForm} from 'react-hook-form' 
 import { FC, useContext} from 'react';
 import { observer } from 'mobx-react-lite'
-// import axios from 'axios';
-// import { API_URL } from '../http/index';
 import { Context } from '../main';
 import { useNavigate } from 'react-router-dom';
+import { CreateParticipant } from '../models/CreateParticipant';
 
 const style = {
     display: 'flex',
     justifyContent: 'center'
-}
-
-interface CreateParticipant {
-    phone_number: string;
-    date_of_birth: string;
-    tg_username: string;
-    type: string;
-    second_name: string | null;
-    first_name: string;
-    last_name: string;
-    is_vip: boolean | null;
-    place_of_study_or_work: string;
 }
 
 const Reg: FC = () => {
@@ -34,9 +21,6 @@ const Reg: FC = () => {
         handleSubmit,
         formState: {errors}
       } = useForm<CreateParticipant>({
-        defaultValues: {
-            is_vip: false
-        }
       })
     
       const submit: SubmitHandler<CreateParticipant> = (data) => {
