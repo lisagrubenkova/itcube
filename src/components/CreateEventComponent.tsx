@@ -216,7 +216,7 @@ const CreateEventComponent = () => {
         description: '',
         user_type: '',
         max_participants: '',
-        data_start: '',
+        date_start: '',
         event_id: eventId || '',
       },
     ]);
@@ -316,8 +316,8 @@ const CreateEventComponent = () => {
                 <Field label="Дата начала">
                   <Input
                     type="date"
-                    value={stage.data_start}
-                    onChange={(e) => updateStage(index, 'data_start', e.target.value)}
+                    value={stage.date_start}
+                    onChange={(e) => updateStage(index, 'date_start', e.target.value)}
                   />
                 </Field>
                 <HStack justify="flex-end" w="full">

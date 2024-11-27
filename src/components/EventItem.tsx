@@ -30,7 +30,6 @@ const EventItem = (props: any) => {
       <Flex justify="space-between" mt={4}>
       <Link to={`/editEvent/${id}`}>
         <Button
-          colorPalette="blue"
           variant="outline"
           size="sm"
           onClick={() => console.log(`Редактировать событие с ID: ${id}`)}

@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Flex, Box, Text, Heading, VStack } from '@chakra-ui/react';
-// import { useNavigate } from 'react-router-dom';
+import { Flex, Button, Box, Text, Heading, VStack } from '@chakra-ui/react';
+import { useNavigate } from 'react-router-dom';
 import EventService from '../services/EventService';
 import EventItem from '../components/EventItem';
 
 const EventPage = () => {
   const [events, setEvents] = useState([]);
-//   const navigate = useNavigate();
+  const navigate = useNavigate();
 
-  // Функция для получения мероприятий
-  const fetchPosts = async () => {
+  const fetchEvents = async () => {
     try {
       const response = await EventService.getEvents();
       setEvents(response.data.events);
@@ -18,9 +17,8 @@ const EventPage = () => {
     }
   };
 
-  // Вызов fetchPosts при монтировании компонента
   useEffect(() => {
-    fetchPosts();
+    fetchEvents();
   }, []);
 
   return (
@@ -32,7 +30,6 @@ const EventPage = () => {
       p={4}
       bg="gray.50"
     >
-      {/* Заголовок и кнопка */}
       <Flex
         w="full"
         maxW="container.md"
@@ -45,15 +42,14 @@ const EventPage = () => {
         <Heading as="h1" size="lg">
           Мероприятия
         </Heading>
-        {/* <Button
+        <Button
           colorPalette="teal"
           onClick={() => navigate('/createEvent')}
         >
           Создать мероприятие
-        </Button> */}
+        </Button>
       </Flex>
 
-      {/* Список мероприятий */}
       <VStack
         w="full"
         maxW="container.md"

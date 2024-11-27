@@ -3,6 +3,7 @@ import { CreateStage } from "../models/CreateStage";
 
 export default class StageService {
     static async createStage(stage: CreateStage) {
+        console.log(stage)
         return $api.post(`/stage/create/one`, stage)
     }
 
