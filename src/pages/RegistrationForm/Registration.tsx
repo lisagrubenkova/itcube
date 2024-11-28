@@ -30,6 +30,7 @@ const Registration: FC = () => {
         <form onSubmit={handleSubmit(submit)} style={style}>
             <VStack gap="20px" w='770px'>
             <Field 
+            label='Номер телефона'
                 invalid={!!errors.phone_number}
                 errorText={errors.phone_number?.message}>
                 <Input placeholder='Номер телефона' {...register('phone_number', {required: 'Введите номер телефона'})}/>

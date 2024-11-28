@@ -8,6 +8,7 @@ import { Context } from '../main'
 import { CreateAdmin } from '@/models/CreateAdmin';
 import { useNavigate } from 'react-router-dom';
 import { PasswordInput } from './ui/password-input';
+import NavBar from './NavBar';
 
 const style = {
     display: 'flex',
@@ -35,6 +36,7 @@ const RegAdmin = () => {
       }
   return (
     <Box>
+        <NavBar/>
         <form onSubmit={handleSubmit(submit)} style={style}>
             <VStack gap="2" w="45%">
             <Field label='Имя'>

@@ -22,7 +22,7 @@ export const privateRoutes = [
 
 export const publicRoutes = [
     { path: "/login", element: Login},
-    { path: "/registration/admin", element: RegAdmin},
-    { path: "/registration/participant", element: Registration},
+    { path: "/admin", element: RegAdmin},
+    { path: "/", element: Registration},
     { path: "/boturl", element: Bot}
 ]

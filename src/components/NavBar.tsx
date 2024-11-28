@@ -9,11 +9,8 @@ const NavBar = () => {
             <Link to="/login">Войти</Link>
         </Button>
         <Button>
-            <Link to="/registration/admin">Зарегистрироваться (админ)</Link>
+            <Link to="/admin">Зарегистрироваться</Link>
         </Button>       
-        <Button>
-            <Link to="/registration/participant">Зарегистрироваться (пользователь)</Link>
-        </Button>  
         </Flex>
     </Box>
   )

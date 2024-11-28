@@ -3,7 +3,6 @@
 import { useContext, useEffect } from "react"
 // import Login from "./components/Login"
 import { Context } from "./main"
-import NavBar from "./components/NavBar"
 import AppRouter from "./components/AppRouter"
 import { BrowserRouter } from "react-router-dom"
 import { observer } from "mobx-react-lite"
@@ -19,7 +18,7 @@ function App() {
   }, [store])
   return (
     <BrowserRouter>
-    {store.isAuth ? <Menu/> : <NavBar/>}
+    {store.isAuth && <Menu/>}
      <AppRouter/>
      </BrowserRouter>
   )
