@@ -9,6 +9,7 @@ import EventIDPage from "../pages/EventIDPage"
 import EditEventPage from "../pages/EditEventPage"
 import ApplicationPage from "../pages/ApplicationPage"
 import UserIDPage from "../pages/UserIDPage"
+import ReservePage from "../pages/ReservePage"
 
 export const privateRoutes = [
     { path: '/events', element: EventPage},
@@ -17,6 +18,7 @@ export const privateRoutes = [
     { path: "/events/:id", element: EventIDPage },
     { path: "/editEvent/:id", element: EditEventPage },
     { path: "/applicationsEvent/:id", element: ApplicationPage },
+    { path: "/reserveEvent/:id", element: ReservePage },
     { path: '/user/:id', element: UserIDPage},
 ]
 

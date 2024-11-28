@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Flex, Button, Box, Text, Heading, VStack, ProgressCircleRoot } from '@chakra-ui/react';
+import { Flex, Button, Text, Heading, VStack, ProgressCircleRoot } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import EventService from '../services/EventService';
 import EventItem from '../components/EventItem';
 import { ProgressCircleRing } from '../components/ui/progress-circle';
+import { EventResponse } from '@/models/response/EventResponse';
 
 const EventPage = () => {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<EventResponse[]>([]);
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate();
 
@@ -68,10 +69,7 @@ const EventPage = () => {
       >
         {events.length > 0 && !isLoading ? (
           events.map((event) => (
-            <Box
-            >
-              <EventItem props={event} /> 
-            </Box>
+              <EventItem key={event.id} props={event} /> 
           ))
         ) : (
           <Text

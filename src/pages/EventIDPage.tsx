@@ -76,9 +76,11 @@ const EventIDPage = () => {
           Заявки
         </Button>
         </Link>
+        <Link to={`/reserveEvent/${params.id}`}>
         <Button onClick={() => console.log('')}>
           Резерв
         </Button>
+        </Link>
         <Button colorPalette="red" onClick={() => console.log('')}>
           Закрыть
         </Button>

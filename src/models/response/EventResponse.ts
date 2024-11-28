@@ -17,5 +17,5 @@ interface Stage {
       description: string,
       user_type: string;
       max_participants: string;
-      data_start: string
+      date_start: string
   }
