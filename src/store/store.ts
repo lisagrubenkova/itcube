@@ -29,8 +29,10 @@ export default class Store {
             localStorage.setItem('token', response.data.access_token)
             this.setAuth(true)
             this.setUser(response.data.username)
+            return response
         } catch (e) {
-            console.log(e.response?.data?.message)
+            console.log(e.message)
+            return e
         }
     }
 
@@ -38,8 +40,10 @@ export default class Store {
         try {
             const response = await AuthService.registrationAdmin(admin);
             console.log(response)
+            return response
         } catch (e) {
-            console.log(e.response?.data?.message)
+            console.log(e.message)
+            return e
         }
     }
 

@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Flex, Button, Box, Text, Heading, VStack } from '@chakra-ui/react';
+import { Flex, Button, Box, Text, Heading, VStack, ProgressCircleRoot } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import EventService from '../services/EventService';
 import EventItem from '../components/EventItem';
+import { ProgressCircleRing } from '../components/ui/progress-circle';
 
 const EventPage = () => {
   const [events, setEvents] = useState([]);
+  const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate();
 
   const fetchEvents = async () => {
     try {
+      setIsLoading(true)
       const response = await EventService.getEvents();
       setEvents(response.data.events);
     } catch (error) {
       console.error('Ошибка загрузки мероприятий:', error);
+    } finally {
+      setIsLoading(false)
     }
   };
 
@@ -21,7 +26,12 @@ const EventPage = () => {
     fetchEvents();
   }, []);
 
-  return (
+  return ( isLoading ? 
+    <Flex h='100vh' alignItems='center' justifyContent="center">
+  <ProgressCircleRoot alignSelf='center' value={null} size="sm">
+    <ProgressCircleRing cap="round" />
+  </ProgressCircleRoot>
+  </Flex> :
     <Flex
       direction="column"
       align="center"
@@ -56,7 +66,7 @@ const EventPage = () => {
         spaceY="4"
         align="stretch"
       >
-        {events.length > 0 ? (
+        {events.length > 0 && !isLoading ? (
           events.map((event) => (
             <Box
             >

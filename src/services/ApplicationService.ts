@@ -16,7 +16,7 @@ export default class ApplicationService {
         return $api.post(`/application/confirm/`, id)
     }
 
-    static async getApplications(event_id?: number, participant_id?: number, sort_by_date?: boolean, sort_by_date_deleted_at?: boolean, date_start?: string, date_end?: string, limit?: number, page?: number) {
+    static async getApplications(event_id?: string, participant_id?: number, sort_by_date?: boolean, sort_by_date_deleted_at?: boolean, date_start?: string, date_end?: string, limit?: number, page?: number) {
         return $api.get(`/application/list/`, {
             params: {
                 event_id: event_id,

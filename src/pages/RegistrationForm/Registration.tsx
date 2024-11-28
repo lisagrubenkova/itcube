@@ -32,7 +32,7 @@ const Registration: FC = () => {
             <Field 
                 invalid={!!errors.phone_number}
                 errorText={errors.phone_number?.message}>
-                <Input h="80px" placeholder='Номер телефона' {...register('phone_number', {required: 'Введите номер телефона'})}/>
+                <Input placeholder='Номер телефона' {...register('phone_number', {required: 'Введите номер телефона'})}/>
             </Field>
             <Field label='Дата рождения'>
                 <input type='date' {...register('date_of_birth', {required: true})}/>
@@ -57,8 +57,8 @@ const Registration: FC = () => {
             <Field label='Место работы/учебы'>
                 <Input {...register('place_of_study_or_work', {required: true})}/>
             </Field>
-            </VStack>
             <Button type="submit">Зарегистрироваться</Button>
+            </VStack>
         </form>
     </Box>
   )

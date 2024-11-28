@@ -1,8 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Box, Button, Input, VStack } from '@chakra-ui/react'
+import { Box, Button, Input, VStack, Text } from '@chakra-ui/react'
 import { Field } from './ui/field';
 import {SubmitHandler, useForm} from 'react-hook-form' 
-import {  useContext } from 'react';
+import {  useContext, useState } from 'react';
 import { observer } from 'mobx-react-lite'
 import { Context } from '../main'
 import { CreateAdmin } from '@/models/CreateAdmin';
@@ -18,6 +18,7 @@ const style = {
 
 
 const Login = () => {
+    const [showError, setShowError] = useState(false)
     const {store} = useContext(Context)
     const navigate = useNavigate()
     const {
@@ -25,10 +26,14 @@ const Login = () => {
         handleSubmit,
       } = useForm<CreateAdmin>()
     
-      const submit: SubmitHandler<CreateAdmin> = (data) => {
-        store.login(data.username, data.password)
-        navigate('/users')
-      }
+      const submit: SubmitHandler<CreateAdmin> = async (data) => {
+        const response = await store.login(data.username, data.password)
+        if (response.status == 404) {
+            setShowError(true)
+        } else {
+        navigate('/events')
+    }
+    }
   return (
     <Box>
         <form onSubmit={handleSubmit(submit)} style={style}>
@@ -39,6 +44,7 @@ const Login = () => {
             <Field label='Пароль'>
                 <PasswordInput {...register('password', {required: true})}/>
             </Field>
+            {showError && <Text fontSize='12px' color='tomato'>Неправильный логин или пароль</Text>}
             <Button type="submit">Войти</Button>
             </VStack>
         </form>

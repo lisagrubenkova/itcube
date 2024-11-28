@@ -8,11 +8,9 @@ import AppRouter from "./components/AppRouter"
 import { BrowserRouter } from "react-router-dom"
 import { observer } from "mobx-react-lite"
 import Menu from "./components/Menu"
-// import Reg from "./components/Reg"
 
 function App() {
   const {store} = useContext(Context)
-  console.log(store.isAuth)
   
   useEffect(() => {
     if (localStorage.getItem('token')) {

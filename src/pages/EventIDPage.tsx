@@ -23,9 +23,7 @@ const EventIDPage = () => {
     useEffect(() => {
       if (params.id) {
         fetchEvent(params.id);
-      } else {
-        console.warn("ID параметр отсутствует");
-      }
+      } 
     }, [params.id]);
     
   return (
@@ -73,9 +71,11 @@ const EventIDPage = () => {
             Редактировать
           </Button>
         </Link>
+        <Link to={`/applicationsEvent/${params.id}`}>
         <Button onClick={() => console.log('')}>
           Заявки
         </Button>
+        </Link>
         <Button onClick={() => console.log('')}>
           Резерв
         </Button>

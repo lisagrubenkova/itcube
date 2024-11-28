@@ -7,13 +7,17 @@ import UserPage from "../pages/UserPage"
 import Registration from "../pages/RegistrationForm/Registration"
 import EventIDPage from "../pages/EventIDPage"
 import EditEventPage from "../pages/EditEventPage"
+import ApplicationPage from "../pages/ApplicationPage"
+import UserIDPage from "../pages/UserIDPage"
 
 export const privateRoutes = [
     { path: '/events', element: EventPage},
     { path: '/createEvent', element: CreateEventComponent},
     { path: '/users', element: UserPage},
     { path: "/events/:id", element: EventIDPage },
-    { path: "/editEvent/:id", element: EditEventPage }
+    { path: "/editEvent/:id", element: EditEventPage },
+    { path: "/applicationsEvent/:id", element: ApplicationPage },
+    { path: '/user/:id', element: UserIDPage},
 ]
 
 export const publicRoutes = [

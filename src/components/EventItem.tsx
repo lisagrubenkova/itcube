@@ -21,12 +21,10 @@ const EventItem = (props: any) => {
         <Link to={`/events/${id}`}>{name}</Link>
       </Heading>
 
-      {/* Описание мероприятия */}
       <Text mb={4} color="gray.600">
         {description || 'Описание отсутствует.'}
       </Text>
 
-      {/* Кнопки */}
       <Flex justify="space-between" mt={4}>
       <Link to={`/editEvent/${id}`}>
         <Button
@@ -37,6 +35,7 @@ const EventItem = (props: any) => {
           Редактировать
         </Button>
         </Link>
+        <Link to={`/applicationsEvent/${id}`}>
         <Button
           colorPalette="teal"
           size="sm"
@@ -44,6 +43,7 @@ const EventItem = (props: any) => {
         >
           Заявки
         </Button>
+        </Link>
       </Flex>
     </Box>
   );

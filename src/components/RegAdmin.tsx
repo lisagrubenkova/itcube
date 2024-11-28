@@ -1,8 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Box, Button, Input, VStack } from '@chakra-ui/react'
+import { Box, Button, Input, VStack, Text } from '@chakra-ui/react'
 import { Field } from './ui/field';
 import {SubmitHandler, useForm} from 'react-hook-form' 
-import {useContext } from 'react';
+import {useContext, useState } from 'react';
 import { observer } from 'mobx-react-lite'
 import { Context } from '../main'
 import { CreateAdmin } from '@/models/CreateAdmin';
@@ -17,6 +17,7 @@ const style = {
 
 
 const RegAdmin = () => {
+    const [showError, setShowError] = useState(false)
     const {store} = useContext(Context)
     const navigate = useNavigate()
     const {
@@ -24,14 +25,18 @@ const RegAdmin = () => {
         handleSubmit,
       } = useForm<CreateAdmin>()
     
-      const submit: SubmitHandler<CreateAdmin> = (data) => {
-        store.registrationAdmin(data)
-        navigate('/login')
+      const submit: SubmitHandler<CreateAdmin> = async (data) => {
+            const response = await store.registrationAdmin(data)
+            if (response.status == 401) {
+                setShowError(true)
+            } else {
+                navigate('/login')
+            }
       }
   return (
     <Box>
         <form onSubmit={handleSubmit(submit)} style={style}>
-            <VStack gap="1" w="50%">
+            <VStack gap="2" w="45%">
             <Field label='Имя'>
                 <Input {...register('username', {required: true})}/>
             </Field>
@@ -40,8 +45,9 @@ const RegAdmin = () => {
             </Field>
             <Field label='Секретный ключ'>
             <PasswordInput {...register('auth_key', {required: true})}/>
+            { showError && <Text fontSize='12px' color='tomato'> Неправильный ключ</Text>} 
             </Field>
-            <Button type="submit">Submit</Button>
+            <Button type="submit">Зарегистрироваться</Button>
             </VStack>
         </form>
     </Box>

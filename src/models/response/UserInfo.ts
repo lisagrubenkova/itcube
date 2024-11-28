@@ -13,5 +13,7 @@ export interface UserInfo {
     last_name: string;
     second_name: string | null;
     place_of_study_or_work: string | null;
-    is_vip: boolean
+    is_vip: boolean;
+    date_of_birth: string;
+    admin_comment: string
 }

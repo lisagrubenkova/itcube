@@ -119,6 +119,12 @@ return (
                   <Field label='Место учебы или работы'>
                   <Input {...register("place_of_study_or_work", { required: false })} />
                   </Field>
+                  <Field label='Комментарий'>
+                  <Input {...register("admin_comment", { required: false })} />
+                  </Field>
+                  <Field label='VIP'>
+                  <Input {...register("is_vip", { required: false })} />
+                  </Field>
               </VStack>
             </form>
         </DialogBody>
@@ -175,7 +181,7 @@ return (
           <VStack align="start" spaceY="4" spaceX="4">
             <Flex align="center" justify="space-between" w="100%">
               <Text fontSize="xl" fontWeight="bold">
-                {user.first_name} {user.last_name}
+              {user.last_name} {user.first_name} 
                 {user.second_name && ` ${user.second_name}`}
               </Text>
               {user.is_vip && <Badge colorPalette="yellow">VIP</Badge>}
@@ -212,6 +218,11 @@ return (
             <Text>
               <b>Дата обновления:</b> {new Date(user.updated_at).toLocaleDateString()}
             </Text>
+            <Separator />
+            <Text>
+                <b>Комментарий:</b>{' '}
+                {user.admin_comment || 'Не указано'}
+              </Text>
             {user.deleted_at && (
               <Text color="red.500">
                 <b>Дата удаления:</b> {new Date(user.deleted_at).toLocaleDateString()}
