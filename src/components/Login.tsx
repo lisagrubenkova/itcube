@@ -29,22 +29,22 @@ const Login = () => {
     
       const submit: SubmitHandler<CreateAdmin> = async (data) => {
         const response = await store.login(data.username, data.password)
-        if (response.status == 404) {
-            setShowError(true)
+        if (response.status == 200) {
+            navigate('/events')
         } else {
-        navigate('/events')
+            setShowError(true)
     }
     }
   return (
-    <Box>
+    <Box h='100vh' bgGradient='to-bl' gradientFrom="lavender" gradientVia="lavender" gradientTo="red.200">
     <NavBar/>
         <form onSubmit={handleSubmit(submit)} style={style}>
             <VStack gap="1" w="50%">
             <Field label='Имя'>
-                <Input {...register('username', {required: true})}/>
+                <Input variant='flushed' borderColor='pink.200' colorPalette='pink' {...register('username', {required: true})}/>
             </Field>
             <Field label='Пароль'>
-                <PasswordInput {...register('password', {required: true})}/>
+                <PasswordInput variant='flushed' colorPalette='pink' {...register('password', {required: true})}/>
             </Field>
             {showError && <Text fontSize='12px' color='tomato'>Неправильный логин или пароль</Text>}
             <Button type="submit">Войти</Button>

@@ -4,7 +4,7 @@ import Bot from "../components/Bot"
 import EventPage from "../pages/EventPage"
 import CreateEventComponent from "../components/CreateEventComponent"
 import UserPage from "../pages/UserPage"
-import Registration from "../pages/RegistrationForm/Registration"
+import Reg from '../pages/RegistrationForm/Reg'
 import EventIDPage from "../pages/EventIDPage"
 import EditEventPage from "../pages/EditEventPage"
 import ApplicationPage from "../pages/ApplicationPage"
@@ -25,6 +25,6 @@ export const privateRoutes = [
 export const publicRoutes = [
     { path: "/login", element: Login},
     { path: "/admin", element: RegAdmin},
-    { path: "/", element: Registration},
+    { path: "/", element: Reg},
     { path: "/boturl", element: Bot}
 ]

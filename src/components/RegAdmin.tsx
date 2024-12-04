@@ -28,10 +28,10 @@ const RegAdmin = () => {
     
       const submit: SubmitHandler<CreateAdmin> = async (data) => {
             const response = await store.registrationAdmin(data)
-            if (response.status == 401) {
-                setShowError(true)
-            } else {
+            if (response.status == 200) {
                 navigate('/login')
+            } else {
+                setShowError(true)
             }
       }
   return (
