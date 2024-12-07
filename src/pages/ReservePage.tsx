@@ -1,12 +1,14 @@
 import { Flex, Text, VStack, Box, Heading, Button } from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Checkbox } from '../components/ui/checkbox';
 import { ReserveResponse } from '../models/response/ReserveResponse';
 import ReserveService from '../services/ReserveService';
+import { MdArrowBack } from 'react-icons/md';
 
 const ReservePage = () => {
   const params = useParams();
+  const navigate = useNavigate()
   const [apps, setApps] = useState<ReserveResponse[]>([]);
   const [selectedApps, setSelectedApps] = useState<number[]>([]);
 
@@ -44,9 +46,13 @@ const ReservePage = () => {
 
   return (
     <Flex direction="column" align="center" w="100%" p="6">
+      <Button alignSelf='flex-start' variant="outline" onClick={() => navigate(-1)}>
+          <MdArrowBack />
+          Назад
+        </Button>
       <VStack spaceY="6" w="80%">
         <Heading size="lg" textAlign="center" color="teal.600">
-          Резерв заявок на мероприятие {params.id}
+          Резерв заявок на мероприятие
         </Heading>
 
         {apps.length > 0 ? (

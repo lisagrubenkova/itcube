@@ -1,12 +1,14 @@
 import { Flex, Text, VStack, Box, Heading, Button } from '@chakra-ui/react';
 import ApplicationService from '../services/ApplicationService';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Checkbox } from '../components/ui/checkbox';
 import { AppResponse } from '@/models/response/AppResponse';
+import { MdArrowBack } from 'react-icons/md';
 
 const ApplicationPage = () => {
   const params = useParams();
+  const navigate = useNavigate()
   const [apps, setApps] = useState<AppResponse[]>([]);
   const [selectedApps, setSelectedApps] = useState<number[]>([]);
 
@@ -43,9 +45,13 @@ const ApplicationPage = () => {
 
   return (
     <Flex direction="column" align="center" w="100%" p="6">
+      <Button alignSelf='flex-start' variant="outline" onClick={() => navigate(-1)}>
+          <MdArrowBack />
+          Назад
+        </Button>
       <VStack spaceY="6" w="80%">
         <Heading size="lg" textAlign="center" color="teal.600">
-          Заявки на мероприятие {params.id}
+          Заявки на мероприятие
         </Heading>
 
         {apps.length > 0 ? (

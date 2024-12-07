@@ -1,6 +1,6 @@
-import { Box, Button, Heading, HStack, Separator, VStack, Text, ProgressCircleRoot, Badge, Flex } from '@chakra-ui/react'
+import { Box, Button, Heading, HStack, Separator, VStack, Text, ProgressCircleRoot} from '@chakra-ui/react'
 import EventService from '../services/EventService'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { CreateEvent } from '@/models/CreateEvent'
 import { StageResponse } from '@/models/response/StageResponse'
@@ -8,9 +8,13 @@ import { ProgressCircleRing } from '../components/ui/progress-circle'
 import { useContext } from 'react'
 import { Context } from '../main'
 import { UserInfo } from '../models/response/UserInfo'
+import { MdArrowBack } from 'react-icons/md'
+// import VisitService from '../services/VisitService'
+import ParticipantCard from '../components/ParticipantCard'
 
 const EventIDPage = () => {
     const params = useParams()
+    const navigate = useNavigate()
     const [event, setEvent] = useState<CreateEvent>()
     const {store} = useContext(Context)
     const [stages, setStages] = useState<StageResponse[]>([])
@@ -36,6 +40,10 @@ const EventIDPage = () => {
   return (
     
        <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" ml='4' mr='4'>
+         <Button mb='4' variant="outline" onClick={() => navigate(-1)}>
+          <MdArrowBack />
+          Назад
+        </Button>
       { event ? (<Heading as="h2" size="lg" mb={4}>
         {event.name || 'Имя отсутствует'}
       </Heading>)
@@ -89,26 +97,15 @@ const EventIDPage = () => {
           Посмотреть участников
         </Button>
       </HStack>
-      {showParticipants && <Box spaceX='4'>
+      {showParticipants && <Box spaceX='4' ml='6' mr='6'>
         <Separator/>
         {participants.length > 0 ? (
           participants.map((participant) => (
-            <Link to={`/user/${participant.id}`} key={participant.participant_identification_number}>
-            <Box  borderWidth="1px"
-      borderRadius="md"
-      p={4}
-      bg="white"
-      shadow="sm"
-      _hover={{ shadow: 'md' }}
-      transition="box-shadow 0.2s"
-      >
-              <Flex align="center" justify="space-between" >
-                  <Text><b>{participant.first_name} {participant.last_name}</b></Text>
-              {participant.is_vip && <Badge colorPalette="yellow">VIP</Badge>}
-              </Flex>
-            <Text fontSize="sm" color="gray.500">{participant.admin_comment || 'Комментарий не указан'}</Text>
-            </Box>
-            </Link>
+            <ParticipantCard
+            key={participant.participant_identification_number}
+            participant={participant}
+            eventId={String(params.id)}
+          />
           ))
         ) : <Text fontSize="sm" color="gray.500">
         Участников пока нет

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import EventService from '../services/EventService'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { CreateEvent } from '../models/CreateEvent'
 import { StageResponse } from '../models/response/StageResponse'
 import { Box, Button, CheckboxGroup, Fieldset, Flex, Heading, Input, Separator, Text, VStack } from '@chakra-ui/react'
@@ -11,10 +11,11 @@ import StageService from '../services/StageService'
 import { DialogActionTrigger, DialogBody, DialogCloseTrigger, DialogContent, DialogFooter, DialogHeader, DialogRoot, DialogTitle, DialogTrigger } from '../components/ui/dialog'
 import { UpdateStage } from '@/models/UpdateStage'
 import { Checkbox } from '../components/ui/checkbox'
-import { MdModeEdit } from 'react-icons/md'
+import { MdArrowBack, MdModeEdit } from 'react-icons/md'
 
 const EditEventPage = () => {
   const params = useParams()
+  const navigate = useNavigate()
   const [event, setEvent] = useState<CreateEvent>()
   const [stages, setStages] = useState<StageResponse[]>([])
   const [edited, setEdited] = useState<number>()
@@ -80,6 +81,10 @@ const EditEventPage = () => {
   };
   return (
        <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" ml='4' mr='4'>
+        <Button mb='4' variant="outline" onClick={() => navigate(-1)}>
+          <MdArrowBack />
+          Назад
+        </Button>
       { event ? (<Heading as="h2" size="lg" mb={4}>
         {event.name || 'Имя отсутствует'}
       </Heading>)

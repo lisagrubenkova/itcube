@@ -7,7 +7,7 @@ import { AuthResponse } from "@/models/response/AuthResponse";
 import { API_URL } from "../http";
 
 export default class Store {
-    user = 'admin';
+    user = '';
     isAuth = false;
 
     constructor() {
@@ -28,7 +28,7 @@ export default class Store {
             console.log(response)
             localStorage.setItem('token', response.data.access_token)
             this.setAuth(true)
-            // this.setUser(response.data.user_role)
+            this.setUser(response.data.user_role)
             console.log(this.user)
             return response
         } catch (e) {
@@ -75,7 +75,7 @@ export default class Store {
             console.log(response)
             localStorage.setItem('token', response.data.access_token)
             this.setAuth(true)
-            // this.setUser(response.data.user_role)
+            this.setUser(response.data.user_role)
         } catch (e) {
             console.log(e.response?.data?.message)
         }

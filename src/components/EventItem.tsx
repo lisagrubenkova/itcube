@@ -32,7 +32,6 @@ const EventItem = (props: any) => {
       transition="box-shadow 0.2s"
       key={id}
     >
-      {/* Заголовок мероприятия */}
       <Heading as="h3" size="md" mb={2}>
         <Link to={`/events/${id}`}>{name}</Link>
       </Heading>

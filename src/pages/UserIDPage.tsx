@@ -6,13 +6,14 @@ import { DialogContent, DialogRoot, DialogTrigger, DialogActionTrigger, DialogBo
 import { UpdateUser } from "../models/UpdateUser";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { Field } from "../components/ui/field";
-import { MdModeEdit } from "react-icons/md";
-import { useParams } from "react-router-dom";
+import { MdArrowBack, MdModeEdit } from "react-icons/md";
+import { useNavigate, useParams } from "react-router-dom";
 import { NativeSelectField, NativeSelectRoot } from "../components/ui/native-select";
 import { Checkbox } from "../components/ui/checkbox";
 
 const UserIDPage = () => {
   const params = useParams()
+  const navigate = useNavigate()
   const [user, setUser] = useState({} as UserInfo)
   const [showUser, setShowUser] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -79,6 +80,10 @@ const UserIDPage = () => {
 return (
   <Flex direction="column" p="6" borderWidth="1px" borderRadius="lg" bg="white" boxShadow="sm" m='4'>
     <VStack gap="4" align="start">
+    <Button variant="outline" onClick={() => navigate(-1)}>
+          <MdArrowBack />
+          Назад
+        </Button>
       {showError && <Text color="red.500">{errorMessage}</Text>}
 
       {showUser && (
