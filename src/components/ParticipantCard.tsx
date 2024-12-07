@@ -65,25 +65,31 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({ participant, eventId 
       p={4}
       bg="white"
       shadow="sm"
-      _hover={{ shadow: "md" }}
       transition="box-shadow 0.2s"
       m='4'
+      spaceY='2'
     >
       <Flex align="center" justify="space-between">
         <Text>
-          <b>{participant.first_name} {participant.last_name}</b>
+          <b>{participant.first_name} {participant.second_name} {participant.last_name}</b>
         </Text>
-        {participant.is_vip && <Badge colorPalette="yellow">VIP</Badge>}
+        {participant.is_vip && <Badge size='lg' colorPalette="yellow">VIP</Badge>}
       </Flex>
       <Text fontSize="sm" color="gray.500">
-        {participant.admin_comment || "Комментарий не указан"}
+        <b>Комментарий админа: </b>{participant.admin_comment || "Комментарий не указан"}
+      </Text>
+      <Text fontSize="sm" color="gray.500">
+        <b>Номер телефона: </b>{participant.phone_number || "Телефон не указан"}
+      </Text>
+      <Text fontSize="sm" color="gray.500">
+        <b>Тип: </b>{participant.type == 'adult' ? 'Взрослый' : participant.type == 'schoolboy' ? 'Школьник' : participant.type == 'student' ? 'Студент' : 'Не указано'}
       </Text>
 
       {/* Диалоговое окно */}
       
         <DialogRoot>
         <DialogTrigger asChild> 
-        <Button onClick={handleMarkVisit}>Отметить</Button>
+        <Button size='md' w='100%' colorPalette='green' onClick={handleMarkVisit}>Отметить посещение и выдачу мерча</Button>
         </DialogTrigger>
           <DialogContent>
             <DialogHeader>

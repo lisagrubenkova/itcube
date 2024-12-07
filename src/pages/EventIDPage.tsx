@@ -1,7 +1,7 @@
-import { Box, Button, Heading, HStack, Separator, VStack, Text, ProgressCircleRoot} from '@chakra-ui/react'
+import { Box, Button, Heading, HStack, Input, Separator, VStack, Text, ProgressCircleRoot} from '@chakra-ui/react'
 import EventService from '../services/EventService'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CreateEvent } from '@/models/CreateEvent'
 import { StageResponse } from '@/models/response/StageResponse'
 import { ProgressCircleRing } from '../components/ui/progress-circle'
@@ -19,7 +19,18 @@ const EventIDPage = () => {
     const {store} = useContext(Context)
     const [stages, setStages] = useState<StageResponse[]>([])
     const [participants, setParticipants] = useState<UserInfo[]>([])
-    const [showParticipants, setShowParticipants] = useState<boolean>()
+    const [showParticipants, setShowParticipants] = useState<boolean>(false)
+    const [searchQuery, setSearchQuery] = useState<string>('');
+    const participantsSectionRef = useRef<HTMLDivElement | null>(null);
+    const handleShowParticipants = () => {
+      setShowParticipants(!showParticipants);
+    };
+
+    useEffect(() => {
+      if (showParticipants && participantsSectionRef.current) {
+        participantsSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, [showParticipants]);
     async function fetchEvent(id: string) {
       try {
         const response = await EventService.getEvent(id, true)
@@ -37,6 +48,9 @@ const EventIDPage = () => {
       } 
     }, [params.id]);
     
+    const filteredParticipants = participants.filter((participant) =>
+      `${participant.first_name} ${participant.last_name}`.toLowerCase().includes(searchQuery.toLowerCase())
+    );
   return (
     
        <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" ml='4' mr='4'>
@@ -93,22 +107,31 @@ const EventIDPage = () => {
             Редактировать
           </Button>
         </Link>}
-        <Button colorPalette='green' variant='surface' onClick={() => setShowParticipants(true)}>
-          Посмотреть участников
+        <Button colorPalette='green' variant='surface' onClick={() => {handleShowParticipants()
+        }}>
+          { showParticipants ? 'Скрыть участников' : 'Посмотреть участников' }
         </Button>
       </HStack>
-      {showParticipants && <Box spaceX='4' ml='6' mr='6'>
+      {showParticipants && <Box ref={participantsSectionRef} minH='80vh' spaceX='4' ml='6' mr='6'>
         <Separator/>
-        {participants.length > 0 ? (
-          participants.map((participant) => (
+        <Input
+            color='black'
+            placeholder="Поиск участников по имени и фамилии"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            mb={4}
+            mt={4}
+          />
+          {filteredParticipants.length > 0 ? (
+            filteredParticipants.map((participant) => (
             <ParticipantCard
             key={participant.participant_identification_number}
             participant={participant}
             eventId={String(params.id)}
           />
           ))
-        ) : <Text fontSize="sm" color="gray.500">
-        Участников пока нет
+        ) : <Text textAlign='center' fontSize="sm" color="gray.500">
+        Участники с таким именем не найдены
       </Text>}
         </Box>}
     </Box>

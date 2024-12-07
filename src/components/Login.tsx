@@ -110,10 +110,11 @@ const Login = () => {
               Вход в систему
             </Heading>
 
-            <Field label='Имя'>
+            <Field color='black' label='Имя'>
               <Input
                 {...register('username', { required: true })}
                 placeholder="Введите имя пользователя"
+                color='black'
                 size="lg"
                 bg='gray.100'
                 _focus={{ bg: 'white', borderColor: 'teal.500' }}

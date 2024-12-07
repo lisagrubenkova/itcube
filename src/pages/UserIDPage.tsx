@@ -108,7 +108,7 @@ return (
                 <b>Телефон:</b> {user.phone_number}
               </Text>
               <Text>
-                <b>Тип:</b> {user.type}
+                <b>Тип:</b> {user.type == 'adult' ? 'Взрослый' : user.type == 'schoolboy' ? 'Школьник' : user.type == 'student' ? 'Студент' : 'Не указано'}
               </Text>
               <Text>
                 <b>Проверен:</b> {user.is_verified ? 'Да' : 'Нет'}
@@ -197,16 +197,18 @@ return (
                   <Input {...register("place_of_study_or_work", { required: true })} />
                   </Field>
                   <Field label='Комментарий'>
-                  <Input {...register("admin_comment", { required: true })} />
+                  <Input {...register("admin_comment", { required: false })} />
                   </Field>
                   <Field label='VIP'>
                   <Checkbox defaultChecked={user.is_vip}  {...register("is_vip")}>VIP</Checkbox>
                   </Field>
               </VStack>
             </form>
-            <Text pt='2' color='green' fontSize='12px'>{updateMessage}</Text>
         </DialogBody>
         <DialogFooter>
+          <Flex direction='column' justify='center'>
+        <Text color='green' textAlign='center' fontSize='12px'>{updateMessage}</Text>
+        <Flex direction='row' align='flex-end' spaceX='4'>
           <DialogActionTrigger asChild>
           <Button variant="outline">
               Отмена
@@ -220,6 +222,8 @@ return (
             >
               Сохранить
             </Button>
+            </Flex>
+            </Flex>
         </DialogFooter>
         <DialogCloseTrigger />
       </DialogContent>
