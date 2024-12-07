@@ -113,32 +113,35 @@ const RegAdmin = () => {
               Регистрация администратора
             </Heading>
 
-            <Field label='Имя'>
+            <Field color='black' label='Имя'>
               <Input
                 {...register('username', { required: true })}
                 placeholder="Введите имя пользователя"
                 size="lg"
                 bg='gray.100'
+                color='black'
                 _focus={{ bg: 'white', borderColor: 'teal.500' }}
               />
             </Field>
 
-            <Field label='Пароль'>
+            <Field color='black' label='Пароль'>
               <PasswordInput
                 {...register('password', { required: true })}
                 placeholder="Введите пароль"
                 size="lg"
                 bg='gray.100'
+                color='black'
                 _focus={{ bg: 'white', borderColor: 'teal.500' }}
               />
             </Field>
 
-            <Field label='Секретный ключ'>
+            <Field color='black' label='Секретный ключ'>
               <PasswordInput
                 {...register('auth_key', { required: true })}
                 placeholder="Введите секретный ключ"
                 size="lg"
                 bg='gray.100'
+                color='black'
                 _focus={{ bg: 'white', borderColor: 'teal.500' }}
               />
               {showError && (

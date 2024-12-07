@@ -121,11 +121,12 @@ const Login = () => {
               />
             </Field>
 
-            <Field label='Пароль'>
+            <Field color='black' label='Пароль'>
               <PasswordInput
                 {...register('password', { required: true })}
                 placeholder="Введите пароль"
                 size="lg"
+                color='black'
                 bg='gray.100'
                 _focus={{ bg: 'white', borderColor: 'teal.500' }}
               />
