@@ -6,7 +6,7 @@ export default class EventService {
         return $api.post(`/event/create`, event)
     }
 
-    static async getEvent(id: string, stage?: string, include_users?: boolean) {
+    static async getEvent(id: string,  include_users: boolean, stage?: string) {
         return $api.get(`/event/${id}`, {params: {
             stage: stage,
             include_users: include_users

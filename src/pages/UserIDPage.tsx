@@ -8,6 +8,8 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { Field } from "../components/ui/field";
 import { MdModeEdit } from "react-icons/md";
 import { useParams } from "react-router-dom";
+import { NativeSelectField, NativeSelectRoot } from "../components/ui/native-select";
+import { Checkbox } from "../components/ui/checkbox";
 
 const UserIDPage = () => {
   const params = useParams()
@@ -15,6 +17,7 @@ const UserIDPage = () => {
   const [showUser, setShowUser] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [showError, setShowError] = useState(false)
+  const [updateMessage, setUpdateMessage] = useState<string>()
   const { register, handleSubmit, reset } = useForm<UpdateUser>({
     defaultValues: {
     phone_number: user.phone_number,
@@ -22,7 +25,10 @@ const UserIDPage = () => {
     second_name: user.second_name,
     first_name: user.first_name,
     last_name: user.last_name,
-    place_of_study_or_work: user.place_of_study_or_work
+    place_of_study_or_work: user.place_of_study_or_work,
+    date_of_birth: user.date_of_birth,
+    is_vip: user.is_vip,
+    admin_comment: user.admin_comment
     }
   });
 
@@ -53,11 +59,13 @@ const UserIDPage = () => {
     }
   }
 
-  const onEditSubmit: SubmitHandler<UpdateUser> = (data) => {
+  const onEditSubmit: SubmitHandler<UpdateUser> = async (data) => {
     try {
-      console.log(data)
-      UserService.updateUser(user.id, data);
-      // setUser(data); // Обновляем данные на клиенте
+      const response = await UserService.updateUser(user.id, data);
+      await fetchUser(String(user.id))
+      if (response.status == 200) {
+        setUpdateMessage('Данные о пользователе обновлены!')
+      }
     } catch (e) {
       console.log(e.message)
     }
@@ -67,14 +75,68 @@ const UserIDPage = () => {
     if (params.id) {
       fetchUser(params.id);
     } 
-  }, [params.id]);
-
-
+  }, [params.id])
 return (
-  <Flex direction="column" p="6" borderRadius="lg" boxShadow="md" ml="10" mr="10">
+  <Flex direction="column" p="6" borderWidth="1px" borderRadius="lg" bg="white" boxShadow="sm" m='4'>
     <VStack gap="4" align="start">
-      <Flex gap="4" align="end">
-        {showUser && <DialogRoot role="alertdialog">
+      {showError && <Text color="red.500">{errorMessage}</Text>}
+
+      {showUser && (
+        <Box w="100%"  >
+          <VStack align="start" spaceY="4" spaceX="4">
+            <Flex align="center" justify="space-between" w="100%">
+              <Text fontSize="xl" fontWeight="bold">
+              {user.last_name} {user.first_name} 
+                {user.second_name && ` ${user.second_name}`}
+              </Text>
+              {user.is_vip && <Badge colorPalette="yellow">VIP</Badge>}
+            </Flex>
+            <Separator />
+            <Stack spaceY="2" spaceX="2">
+              <Text>
+                <b>ID:</b> {user.id}
+              </Text>
+              <Text>
+                <b>Уникальный номер участника:</b> {user.participant_identification_number}
+              </Text>
+              <Text>
+                <b>Телефон:</b> {user.phone_number}
+              </Text>
+              <Text>
+                <b>Тип:</b> {user.type}
+              </Text>
+              <Text>
+                <b>Проверен:</b> {user.is_verified ? 'Да' : 'Нет'}
+              </Text>
+              <Text>
+                <b>Telegram ID:</b> {user.tg_id || 'Нет данных'}
+              </Text>
+              <Text>
+                <b>Место учёбы или работы:</b>{' '}
+                {user.place_of_study_or_work || 'Не указано'}
+              </Text>
+            </Stack>
+            <Text>
+                <b>Комментарий:</b>{' '}
+                {user.admin_comment || 'Не указано'}
+              </Text>
+            <Separator />
+            <Text>
+              <b>Дата создания:</b> {new Date(user.created_at).toLocaleDateString()}
+            </Text>
+            <Text>
+              <b>Дата обновления:</b> {new Date(user.updated_at).toLocaleDateString()}
+            </Text>
+            {user.deleted_at && (
+              <Text color="red.500">
+                <b>Дата удаления:</b> {new Date(user.deleted_at).toLocaleDateString()}
+              </Text>
+            )}
+          </VStack>
+        </Box>
+      )}
+      <Flex gap="4" align="end" justify='end' w='100%'>
+        {showUser && <DialogRoot scrollBehavior='inside'>
           <DialogTrigger asChild> 
             <Button colorPalette="blue" variant="surface" onClick={() => {
                 reset({phone_number: user.phone_number,
@@ -82,7 +144,11 @@ return (
                   second_name: user.second_name,
                   first_name: user.first_name,
                   last_name: user.last_name,
-                  place_of_study_or_work: user.place_of_study_or_work})
+                  place_of_study_or_work: user.place_of_study_or_work,
+                  date_of_birth: user.date_of_birth,
+                  is_vip: user.is_vip,
+                  admin_comment: user.admin_comment
+                })
             }}>
           Редактировать <MdModeEdit />
         </Button> 
@@ -106,23 +172,34 @@ return (
                   <Field label='Номер телефона'>
                   <Input {...register("phone_number", { required: false })} />
                   </Field>
-                  <Field label='Тип'>
-                  <Input  {...register("type", { required: false })} />
+                  <Field
+                    label="Тип"
+                  >
+                    <NativeSelectRoot size="sm" width="240px">
+                      <NativeSelectField
+                        {...register("type", {required: true})}
+                      >
+                      <option value="student">Студент</option>
+                      <option value="schoolboy">Школьник</option>
+                      <option value="adult">Взрослый</option>
+                      </NativeSelectField>
+                    </NativeSelectRoot>
                   </Field>
                   <Field label='Дата рождения'>
-                  <input type='date' {...register("date_of_birth", { required: true })} />
+                  <Input type='date' {...register("date_of_birth", { required: true })} />
                   </Field>
                   <Field label='Место учебы или работы'>
-                  <Input {...register("place_of_study_or_work", { required: false })} />
+                  <Input {...register("place_of_study_or_work", { required: true })} />
                   </Field>
                   <Field label='Комментарий'>
-                  <Input {...register("admin_comment", { required: false })} />
+                  <Input {...register("admin_comment", { required: true })} />
                   </Field>
                   <Field label='VIP'>
-                  <Input {...register("is_vip", { required: false })} />
+                  <Checkbox defaultChecked={user.is_vip}  {...register("is_vip")}>VIP</Checkbox>
                   </Field>
               </VStack>
             </form>
+            <Text pt='2' color='green' fontSize='12px'>{updateMessage}</Text>
         </DialogBody>
         <DialogFooter>
           <DialogActionTrigger asChild>
@@ -169,64 +246,6 @@ return (
       </DialogContent>
     </DialogRoot> }
       </Flex>
-
-      {showError && <Text color="red.500">{errorMessage}</Text>}
-
-      {showUser && (
-        <Box w="100%" p="6" borderWidth="1px" borderRadius="lg" bg="white" boxShadow="sm">
-          <VStack align="start" spaceY="4" spaceX="4">
-            <Flex align="center" justify="space-between" w="100%">
-              <Text fontSize="xl" fontWeight="bold">
-              {user.last_name} {user.first_name} 
-                {user.second_name && ` ${user.second_name}`}
-              </Text>
-              {user.is_vip && <Badge colorPalette="yellow">VIP</Badge>}
-            </Flex>
-            <Separator />
-            <Stack spaceY="2" spaceX="2">
-              <Text>
-                <b>ID:</b> {user.id}
-              </Text>
-              <Text>
-                <b>Уникальный номер участника:</b> {user.participant_identification_number}
-              </Text>
-              <Text>
-                <b>Телефон:</b> {user.phone_number}
-              </Text>
-              <Text>
-                <b>Тип:</b> {user.type}
-              </Text>
-              <Text>
-                <b>Проверен:</b> {user.is_verified ? 'Да' : 'Нет'}
-              </Text>
-              <Text>
-                <b>Telegram ID:</b> {user.tg_id || 'Нет данных'}
-              </Text>
-              <Text>
-                <b>Место учёбы или работы:</b>{' '}
-                {user.place_of_study_or_work || 'Не указано'}
-              </Text>
-            </Stack>
-            <Separator />
-            <Text>
-              <b>Дата создания:</b> {new Date(user.created_at).toLocaleDateString()}
-            </Text>
-            <Text>
-              <b>Дата обновления:</b> {new Date(user.updated_at).toLocaleDateString()}
-            </Text>
-            <Separator />
-            <Text>
-                <b>Комментарий:</b>{' '}
-                {user.admin_comment || 'Не указано'}
-              </Text>
-            {user.deleted_at && (
-              <Text color="red.500">
-                <b>Дата удаления:</b> {new Date(user.deleted_at).toLocaleDateString()}
-              </Text>
-            )}
-          </VStack>
-        </Box>
-      )}
     </VStack>
   </Flex>
 );

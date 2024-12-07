@@ -28,3 +28,9 @@ export const publicRoutes = [
     { path: "/", element: Reg},
     { path: "/boturl", element: Bot}
 ]
+
+export const volonteerRoutes = [
+    { path: '/events', element: EventPage},
+    { path: "/events/:id", element: EventIDPage },
+    { path: '/user/:id', element: UserIDPage},
+]

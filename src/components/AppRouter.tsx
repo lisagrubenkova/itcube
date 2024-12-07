@@ -1,12 +1,19 @@
 import { Route, Routes } from 'react-router-dom'
-import { privateRoutes, publicRoutes } from '../router/index'
+import { privateRoutes, publicRoutes, volonteerRoutes } from '../router/index'
 import { useContext } from 'react'
 import { Context } from '../main'
 
 const AppRouter = () => {
   const {store} = useContext(Context)
   return (
-    store.isAuth ?
+    !store.isAuth ?
+    <Routes>
+        {
+            publicRoutes.map(route => 
+                <Route path={route.path} element={<route.element/>} key={route.path}/>
+            )
+        }
+    </Routes> : store.user == 'admin' ?
     <Routes>
         {
             privateRoutes.map(route => 
@@ -16,8 +23,8 @@ const AppRouter = () => {
   </Routes> :
     <Routes>
         {
-            publicRoutes.map(route => 
-                <Route path={route.path} element={<route.element/>} key={route.path}/>
+            volonteerRoutes.map(route => 
+                <Route path={route.path} element={<route.element/>} key={route.path}/>    
             )
         }
     </Routes>

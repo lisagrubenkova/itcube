@@ -7,6 +7,8 @@ import { UpdateUser } from "../models/UpdateUser";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { Field } from "../components/ui/field";
 import { MdModeEdit } from "react-icons/md";
+import { Checkbox } from "../components/ui/checkbox"
+import { NativeSelectField, NativeSelectRoot } from "../components/ui/native-select";
 
 const UserPage = () => {
   const [id, setId] = useState('0')
@@ -14,6 +16,7 @@ const UserPage = () => {
   const [showUser, setShowUser] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [showError, setShowError] = useState(false)
+  const [updateMessage, setUpdateMessage] = useState<string>()
   const { register, handleSubmit, reset } = useForm<UpdateUser>({
     defaultValues: {
     phone_number: user.phone_number,
@@ -21,7 +24,10 @@ const UserPage = () => {
     second_name: user.second_name,
     first_name: user.first_name,
     last_name: user.last_name,
-    place_of_study_or_work: user.place_of_study_or_work
+    place_of_study_or_work: user.place_of_study_or_work,
+    date_of_birth: user.date_of_birth,
+    is_vip: user.is_vip,
+    admin_comment: user.admin_comment
     }
   });
 
@@ -52,11 +58,13 @@ const UserPage = () => {
     }
   }
 
-  const onEditSubmit: SubmitHandler<UpdateUser> = (data) => {
+  const onEditSubmit: SubmitHandler<UpdateUser> = async (data) => {
     try {
-      console.log(data)
-      UserService.updateUser(user.id, data);
-      // setUser(data); // Обновляем данные на клиенте
+      const response = await UserService.updateUser(user.id, data);
+      await getUser(String(user.id))
+      if (response.status == 200) {
+        setUpdateMessage('Данные о пользователе обновлены!')
+      }
     } catch (e) {
       console.log(e.message)
     }
@@ -78,15 +86,20 @@ return (
         <Button colorPalette="blue" variant="surface" onClick={() => getUser(id)}>
           Найти пользователя
         </Button>
-        {showUser && <DialogRoot role="alertdialog">
+        {showUser && <DialogRoot scrollBehavior='inside'>
           <DialogTrigger asChild> 
             <Button colorPalette="blue" variant="surface" onClick={() => {
+              setUpdateMessage('')
                 reset({phone_number: user.phone_number,
                   type: user.type,
                   second_name: user.second_name,
                   first_name: user.first_name,
                   last_name: user.last_name,
-                  place_of_study_or_work: user.place_of_study_or_work})
+                  place_of_study_or_work: user.place_of_study_or_work,
+                  date_of_birth: user.date_of_birth,
+                  is_vip: user.is_vip,
+                  admin_comment: user.admin_comment
+                })
             }}>
           Редактировать <MdModeEdit />
         </Button> 
@@ -99,22 +112,32 @@ return (
         <form id="edit-user-form" onSubmit={handleSubmit(onEditSubmit)}>
               <VStack spaceY="1">
                   <Field label='Имя'>
-                  <Input {...register("first_name", { required: false })} />
+                  <Input {...register("first_name", { required: true })} />
                   </Field>
                   <Field label='Фамилия'>
-                  <Input {...register("last_name", { required: false })} />
+                  <Input {...register("last_name", { required: true })} />
                   </Field>
                   <Field label='Отчество'>
                   <Input {...register("second_name", { required: false })} />
                   </Field>
                   <Field label='Номер телефона'>
-                  <Input {...register("phone_number", { required: false })} />
+                  <Input {...register("phone_number", { required: true })} />
                   </Field>
-                  <Field label='Тип'>
-                  <Input  {...register("type", { required: false })} />
+                  <Field
+                    label="Тип"
+                  >
+                    <NativeSelectRoot size="sm" width="240px">
+                      <NativeSelectField
+                        {...register("type", {required: true})}
+                      >
+                      <option value="student">Студент</option>
+                      <option value="schoolboy">Школьник</option>
+                      <option value="adult">Взрослый</option>
+                      </NativeSelectField>
+                    </NativeSelectRoot>
                   </Field>
                   <Field label='Дата рождения'>
-                  <input type='date' {...register("date_of_birth", { required: true })} />
+                  <Input type='date' {...register("date_of_birth", { required: true })} />
                   </Field>
                   <Field label='Место учебы или работы'>
                   <Input {...register("place_of_study_or_work", { required: false })} />
@@ -123,10 +146,11 @@ return (
                   <Input {...register("admin_comment", { required: false })} />
                   </Field>
                   <Field label='VIP'>
-                  <Input {...register("is_vip", { required: false })} />
+                  <Checkbox defaultChecked={user.is_vip}  {...register("is_vip")}>VIP</Checkbox>
                   </Field>
               </VStack>
             </form>
+            <Text pt='2' color='green' fontSize='12px'>{updateMessage}</Text>
         </DialogBody>
         <DialogFooter>
           <DialogActionTrigger asChild>
@@ -198,7 +222,7 @@ return (
                 <b>Телефон:</b> {user.phone_number}
               </Text>
               <Text>
-                <b>Тип:</b> {user.type}
+                <b>Тип:</b> {user.type == 'adult' ? 'Взрослый' : user.type == 'schoolboy' ? 'Школьник' : user.type == 'student' ? 'Студент' : 'Не указано'}
               </Text>
               <Text>
                 <b>Проверен:</b> {user.is_verified ? 'Да' : 'Нет'}
@@ -211,6 +235,10 @@ return (
                 {user.place_of_study_or_work || 'Не указано'}
               </Text>
             </Stack>
+            <Text>
+                <b>Комментарий:</b>{' '}
+                {user.admin_comment || 'Не указано'}
+              </Text>
             <Separator />
             <Text>
               <b>Дата создания:</b> {new Date(user.created_at).toLocaleDateString()}
@@ -218,11 +246,6 @@ return (
             <Text>
               <b>Дата обновления:</b> {new Date(user.updated_at).toLocaleDateString()}
             </Text>
-            <Separator />
-            <Text>
-                <b>Комментарий:</b>{' '}
-                {user.admin_comment || 'Не указано'}
-              </Text>
             {user.deleted_at && (
               <Text color="red.500">
                 <b>Дата удаления:</b> {new Date(user.deleted_at).toLocaleDateString()}

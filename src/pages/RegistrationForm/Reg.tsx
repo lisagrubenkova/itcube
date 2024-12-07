@@ -141,7 +141,7 @@ const Reg = () => {
             </option>
             <option className='option' value="schoolboy">Школьник</option>
             <option className='option' value="adult">Взрослый</option>
-            <option className='option' value="parent">Родитель</option>
+            <option className='option' value="schoolboy">Студент</option>
           </select>
           <label style={{display:'none'}} htmlFor="participantType" className='label'>
             Тип участника

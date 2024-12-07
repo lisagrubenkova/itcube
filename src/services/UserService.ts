@@ -2,7 +2,6 @@ import { UpdateUser } from "../models/UpdateUser";
 import $api from "../http";
 import { AxiosResponse } from "axios";
 import { UserInfo } from "@/models/response/UserInfo";
-// import { AxiosResponse } from "axios";
 
 export default class UserService {
     static async getUserInfo(id: string):Promise<AxiosResponse<UserInfo>> {

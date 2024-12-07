@@ -1,3 +1,4 @@
+import { UpdateStage } from "@/models/UpdateStage";
 import $api from "../http";
 import { CreateStage } from "../models/CreateStage";
 
@@ -11,11 +12,11 @@ export default class StageService {
         return $api.post(`/stage/create/some`, stages)
     }
 
-    static async updateStage(stage_id: number, stage: CreateStage[]) {
-        return $api.put(`/stage/create/${stage_id}`, stage)
+    static async updateStage(stage_id: number, stage: UpdateStage) {
+        return $api.put(`/stage/update/${stage_id}`, stage)
     }
 
     static async deleteStage(stage_id: number) {
-        return $api.delete(`/stage/create/${stage_id}`)
+        return $api.delete(`/stage/soft_delete/${stage_id}`)
     }
 }

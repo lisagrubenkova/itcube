@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Flex, Button, Text, Heading, VStack, ProgressCircleRoot } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
 import EventService from '../services/EventService';
 import EventItem from '../components/EventItem';
 import { ProgressCircleRing } from '../components/ui/progress-circle';
 import { EventResponse } from '@/models/response/EventResponse';
+import { Context } from '../main';
 
 const EventPage = () => {
   const [events, setEvents] = useState<EventResponse[]>([]);
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate();
-
+  const {store} = useContext(Context)
+  
   const fetchEvents = async () => {
     try {
       setIsLoading(true)
@@ -53,12 +55,12 @@ const EventPage = () => {
         <Heading as="h1" size="lg">
           Мероприятия
         </Heading>
-        <Button
+        { store.user == 'admin' && <Button
           colorPalette="teal"
           onClick={() => navigate('/createEvent')}
         >
           Создать мероприятие
-        </Button>
+        </Button>}
       </Flex>
 
       <VStack

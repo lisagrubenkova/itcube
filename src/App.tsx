@@ -1,7 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-// import RegAdmin from "./components/RegAdmin"
 import { useContext, useEffect } from "react"
-// import Login from "./components/Login"
 import { Context } from "./main"
 import AppRouter from "./components/AppRouter"
 import { BrowserRouter } from "react-router-dom"

@@ -36,15 +36,15 @@ const Login = () => {
     }
     }
   return (
-    <Box h='100vh' bgGradient='to-bl' gradientFrom="lavender" gradientVia="lavender" gradientTo="red.200">
+    <Box h='100vh'>
     <NavBar/>
         <form onSubmit={handleSubmit(submit)} style={style}>
             <VStack gap="1" w="50%">
             <Field label='Имя'>
-                <Input variant='flushed' borderColor='pink.200' colorPalette='pink' {...register('username', {required: true})}/>
+                <Input {...register('username', {required: true})}/>
             </Field>
             <Field label='Пароль'>
-                <PasswordInput variant='flushed' colorPalette='pink' {...register('password', {required: true})}/>
+                <PasswordInput {...register('password', {required: true})}/>
             </Field>
             {showError && <Text fontSize='12px' color='tomato'>Неправильный логин или пароль</Text>}
             <Button type="submit">Войти</Button>
