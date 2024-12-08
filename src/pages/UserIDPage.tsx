@@ -78,7 +78,7 @@ const UserIDPage = () => {
     } 
   }, [params.id])
 return (
-  <Flex direction="column" p="6" borderWidth="1px" borderRadius="lg" bg="white" boxShadow="sm" m='4'>
+  <Flex direction="column" p="6" borderWidth="1px" borderRadius="lg" bg="white" boxShadow="sm" m='6' mr='10' ml='10'>
     <VStack gap="4" align="start">
     <Button variant="outline" onClick={() => navigate(-1)}>
           <MdArrowBack />

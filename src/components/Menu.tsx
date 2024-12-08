@@ -1,11 +1,12 @@
 import { Context } from "../main";
 import { Box, Flex, Button, Text } from "@chakra-ui/react";
 import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FiUsers, FiCalendar, FiLogOut } from "react-icons/fi";
 
 const Menu = () => {
   const { store } = useContext(Context);
+  const navigate = useNavigate()
 
   return (
     <Box bg="gray.200" w="100%" p="4">
@@ -32,17 +33,18 @@ const Menu = () => {
           </Flex>
         )}
 
-        <Link to="/login" onClick={() => store.logout()}>
           <Flex align="center" >
           <Button size="lg"
           fontWeight="medium" 
           _hover={{ bg: "gray.600", color: "white" }}
-          onClick={() => store.logout()} colorPalette='black'>
+          colorPalette='black'
+          onClick={async () => { await store.logout();
+            navigate('/login')}
+          }>
              <Text>Выйти</Text>
              <FiLogOut />
          </Button>
           </Flex>
-        </Link>
       </Flex>
     </Box>
   );

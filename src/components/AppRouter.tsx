@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { privateRoutes, publicRoutes, volonteerRoutes } from '../router/index'
 import { useContext } from 'react'
 import { Context } from '../main'
@@ -13,6 +13,7 @@ const AppRouter = () => {
                 <Route path={route.path} element={<route.element/>} key={route.path}/>
             )
         }
+        <Route path="/*" element={<Navigate to="/" replace />}/>
     </Routes> : store.user == 'admin' ?
     <Routes>
         {
@@ -20,6 +21,7 @@ const AppRouter = () => {
                 <Route path={route.path} element={<route.element/>} key={route.path}/>
             )
         }
+        <Route path="/*" element={<Navigate to="/events" replace />}/>
   </Routes> :
     <Routes>
         {
@@ -27,6 +29,7 @@ const AppRouter = () => {
                 <Route path={route.path} element={<route.element/>} key={route.path}/>    
             )
         }
+        
     </Routes>
   )
 }

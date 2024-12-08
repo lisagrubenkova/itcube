@@ -19,7 +19,7 @@ export const privateRoutes = [
     { path: "/editEvent/:id", element: EditEventPage },
     { path: "/applicationsEvent/:id", element: ApplicationPage },
     { path: "/reserveEvent/:id", element: ReservePage },
-    { path: '/user/:id', element: UserIDPage},
+    { path: '/user/:id', element: UserIDPage}
 ]
 
 export const publicRoutes = [

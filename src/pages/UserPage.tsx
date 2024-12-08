@@ -72,7 +72,7 @@ const UserPage = () => {
 
 
 return (
-  <Flex direction="column" p="6" borderRadius="lg" boxShadow="md" ml="10" mr="10">
+  <Flex direction="column" p="6" borderRadius="lg" boxShadow="md" ml="10" mr="10" mt='6'>
     <VStack gap="4" align="start">
       <Flex gap="4" align="end">
         <Field label='Введите ID'>

@@ -22,7 +22,7 @@ import { Link  } from "react-router-dom";
 
 const NavBar = () => {
   return (
-    <Box bg="gray.200" w="100%" p={4} marginBottom={6}>
+    <Box bg="gray.200" w="100%" p={4}>
       <Flex justify="flex-end" align="center" wrap="wrap">
         <Flex gap={4}>
           <Link to="/login">

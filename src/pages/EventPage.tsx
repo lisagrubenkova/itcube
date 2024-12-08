@@ -38,7 +38,7 @@ const EventPage = () => {
     <Flex
       direction="column"
       align="center"
-      justify="center"
+      justify="flex-start"
       minH="100vh"
       p={6}
       bg="gray.50"
