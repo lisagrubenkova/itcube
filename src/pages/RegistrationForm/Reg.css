@@ -269,7 +269,9 @@ input:focus, .inputWrong:focus {
 .select:focus + .label,
 .select:not([value=""]) + .label,
 .inputWrong:focus + .label,
-.inputWrong:not(:placeholder-shown) + .label {
+.inputWrong:not(:placeholder-shown) + .label,
+.input:focus + .label,
+.input[value=""] + .label {
   top: 0px;
   left: 10px;
   font-size: 16px;

@@ -74,13 +74,13 @@ const EditEventPage = () => {
       const newStage = { ...data, event_id: params.id };
       const response = await StageService.createStage(newStage);
       setStages((prevStages) => [...prevStages, response.data]);
-      console.log('Этап создан');
+      return response.status
     } catch (error) {
       console.error('Ошибка создания этапа:', error);
     }
   };
   return (
-       <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" ml='4' mr='4'>
+       <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" m="6">
         <Button mb='4' variant="outline" onClick={() => navigate(-1)}>
           <MdArrowBack />
           Назад
@@ -247,10 +247,12 @@ const EditEventPage = () => {
 
 
 const NewStageForm = ({ onSubmit }: { onSubmit: (data: CreateStage) => void }) => {
-  const { register, handleSubmit } = useForm<CreateStage>();
 
+  const { register, handleSubmit } = useForm<CreateStage>();
+  const [createMessage, setCreateMessage] = useState('')
   const handleFormSubmit: SubmitHandler<CreateStage> = (data) => {
     onSubmit(data);
+    setCreateMessage('Этап создан успешно!')
   };
 
   return (
@@ -288,6 +290,7 @@ const NewStageForm = ({ onSubmit }: { onSubmit: (data: CreateStage) => void }) =
             placeholder="Выберите дату начала"
           />
         </Field>
+        {createMessage && <Text color='green' fontSize='12px'>{createMessage}</Text>}
         <Flex direction='row' gapX='4'>
         <Button type="submit" colorPalette="green">
           Добавить

@@ -81,7 +81,7 @@ const Reg = () => {
           <input
           className={tgError ? 'inputWrong' :'input' }
             type="text"
-            placeholder=""
+            placeholder=" "
             {...register('tg_username', {required: 'Введите ник',
               pattern: {
                 value: /^[a-zA-Z0-9]/,
