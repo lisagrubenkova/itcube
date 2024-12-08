@@ -32,13 +32,15 @@ const EventItem = (props: any) => {
       transition="box-shadow 0.2s"
       key={id}
     >
-      <Heading as="h3" size="md" mb={2}>
-        <Link to={`/events/${id}`}>{name}</Link>
+      <Link to={`/events/${id}`}>
+      <Heading as="h3" size="md" mb={2} color='black'>
+        {name}
       </Heading>
 
       <Text mb={4} color="gray.600">
         {description || 'Описание отсутствует.'}
       </Text>
+      </Link>
       {store.user == 'admin' &&
       <Flex justify="end" mt={4} spaceX='2'>
        <Link to={`/reserveEvent/${id}`}>

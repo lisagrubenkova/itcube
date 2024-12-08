@@ -40,7 +40,7 @@ const EventPage = () => {
       align="center"
       justify="center"
       minH="100vh"
-      p={4}
+      p={6}
       bg="gray.50"
     >
       <Flex
@@ -51,8 +51,9 @@ const EventPage = () => {
         bg="white"
         p={4}
         mb={6}
+        alignSelf='flex-start'
       >
-        <Heading as="h1" size="lg">
+        <Heading color='black' as="h1" size="lg">
           Мероприятия
         </Heading>
         { store.user == 'admin' && <Button

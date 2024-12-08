@@ -9,7 +9,6 @@ import { useContext } from 'react'
 import { Context } from '../main'
 import { UserInfo } from '../models/response/UserInfo'
 import { MdArrowBack } from 'react-icons/md'
-// import VisitService from '../services/VisitService'
 import ParticipantCard from '../components/ParticipantCard'
 
 const EventIDPage = () => {
@@ -53,7 +52,7 @@ const EventIDPage = () => {
     );
   return (
     
-       <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" ml='4' mr='4'>
+       <Box borderWidth="1px" borderRadius="md" p={6} bg="white" shadow="md" maxW="container.md" m='6'>
          <Button mb='4' variant="outline" onClick={() => navigate(-1)}>
           <MdArrowBack />
           Назад

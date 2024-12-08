@@ -19,7 +19,7 @@ createRoot(document.getElementById('root')!).render(
     <Context.Provider value={{
     store
   }}>
-    <Provider>
+    <Provider enableSystem={false}>
     <App />
     </Provider>
     </Context.Provider>
