@@ -1,7 +1,15 @@
 import { AuthResponse } from "@/models/response/AuthResponse";
 import axios from "axios";
 
-export const API_URL = `http://localhost:8000`
+// export const API_URL =  process.env.APP_URL ? process.env.APP_URL : `http://localhost:3000/api`
+const baseURL =
+  process.env.NODE_ENV === "production"
+    ? "https://dev.itcube-norilsk.ru/api"
+    : "http://localhost:3000/api";
+    
+export const API_URL = `${baseURL}`
+
+
 
 const $api = axios.create({
     withCredentials: true,
