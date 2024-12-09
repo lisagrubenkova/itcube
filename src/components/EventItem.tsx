@@ -42,12 +42,11 @@ const EventItem = (props: any) => {
       </Text>
       </Link>
       {store.user == 'admin' &&
-      <Flex justify="end" mt={4} spaceX='2'>
+      <Flex justify="end" mt={4} spaceX={{base:'0', md:'2'}} spaceY={{base:'2', md:'0'}} direction={{ base: "column", md: "row" }}>
        <Link to={`/reserveEvent/${id}`}>
         <Button
           variant="surface"
           colorPalette='green'
-          size="sm"
           onClick={() => console.log(`Редактировать событие с ID: ${id}`)}
         >
           Резерв
@@ -57,7 +56,6 @@ const EventItem = (props: any) => {
         <Button
           colorPalette="green"
           variant='surface'
-          size="sm"
           onClick={() => console.log(`Просмотр заявок для события с ID: ${id}`)}
         >
           Заявки
@@ -65,7 +63,7 @@ const EventItem = (props: any) => {
         </Link>
         <DialogRoot role="alertdialog">
           <DialogTrigger asChild>
-            <Button colorPalette="red" variant="surface" size='sm'>
+            <Button colorPalette="red" variant="surface" >
               Закрыть мероприятие
             </Button>
           </DialogTrigger>

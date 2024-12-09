@@ -78,6 +78,9 @@ const ApplicationPage = () => {
                   {app.participant.first_name} {app.participant?.second_name}{' '}
                   {app.participant.last_name}
                 </Text>
+                <Text>
+            <b>Этап: </b>{app.event.stage.name} 
+        </Text>
               </VStack>
               <Checkbox
                 value={String(app.id)}

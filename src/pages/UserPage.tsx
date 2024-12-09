@@ -9,9 +9,10 @@ import { Field } from "../components/ui/field";
 import { MdModeEdit } from "react-icons/md";
 import { Checkbox } from "../components/ui/checkbox"
 import { NativeSelectField, NativeSelectRoot } from "../components/ui/native-select";
+import UsersList from "./UsersList";
 
 const UserPage = () => {
-  const [id, setId] = useState('0')
+  const [lastName, setLastName] = useState('')
   const [user, setUser] = useState({} as UserInfo)
   const [showUser, setShowUser] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -31,9 +32,9 @@ const UserPage = () => {
     }
   });
 
-  async function getUser(id: string) {
+  async function getUser(lastName: string) {
     try {
-        const response = await UserService.getUserInfo(id)
+        const response = await UserService.searchUser(lastName)
         console.log(response)
         setUser(response.data)
         setShowUser(true)
@@ -75,18 +76,18 @@ return (
   <Flex direction="column" p="6" borderRadius="lg" boxShadow="md" ml="10" mr="10" mt='6'>
     <VStack gap="4" align="start">
       <Flex gap="4" align="end">
-        <Field label='Введите ID'>
+        <Field label='Введите фамилию'>
         <Input
-          placeholder="Введите ID"
+          placeholder="Введите фамилию"
           maxW="200px"
-          value={id || ''}
-          onChange={(e) => setId(e.target.value)}
+          value={lastName || ''}
+          onChange={(e) => setLastName(e.target.value)}
         />
         </Field>
-        <Button colorPalette="blue" variant="surface" onClick={() => getUser(id)}>
+        <Button colorPalette="blue" variant="surface" onClick={() => getUser(lastName)}>
           Найти пользователя
         </Button>
-        {showUser && <DialogRoot scrollBehavior='inside'>
+        {showUser && (<DialogRoot scrollBehavior='inside'>
           <DialogTrigger asChild> 
             <Button colorPalette="blue" variant="surface" onClick={() => {
               setUpdateMessage('')
@@ -169,7 +170,7 @@ return (
         </DialogFooter>
         <DialogCloseTrigger />
       </DialogContent>
-    </DialogRoot>}
+    </DialogRoot>)}
         { showUser && <DialogRoot role="alertdialog">
       <DialogTrigger asChild>
       <Button colorPalette="red" variant="surface">
@@ -189,14 +190,17 @@ return (
           <DialogActionTrigger asChild>
             <Button variant="outline">Отмена</Button>
           </DialogActionTrigger>
-          <Button colorPalette="red" variant="surface" onClick={() => deleteUser(id)}>
+          <Button colorPalette="red" variant="surface" onClick={() => deleteUser(lastName)}>
           Удалить
         </Button>
         </DialogFooter>
         <DialogCloseTrigger />
       </DialogContent>
-    </DialogRoot> }
-      </Flex>
+    </DialogRoot>}
+    { showUser &&
+    <Button justifySelf="flex-end" onClick={() => setShowUser(false)}>Закрыть</Button>
+  } 
+    </Flex>
 
       {showError && <Text color="red.500">{errorMessage}</Text>}
 
@@ -255,6 +259,7 @@ return (
         </Box>
       )}
     </VStack>
+    {!showUser && <UsersList/>}
   </Flex>
 );
 };

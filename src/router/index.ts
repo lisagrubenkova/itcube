@@ -3,18 +3,18 @@ import Login from "../components/Login"
 import Bot from "../components/Bot"
 import EventPage from "../pages/EventPage"
 import CreateEventComponent from "../components/CreateEventComponent"
-import UserPage from "../pages/UserPage"
 import Reg from '../pages/RegistrationForm/Reg'
 import EventIDPage from "../pages/EventIDPage"
 import EditEventPage from "../pages/EditEventPage"
 import ApplicationPage from "../pages/ApplicationPage"
 import UserIDPage from "../pages/UserIDPage"
 import ReservePage from "../pages/ReservePage"
+import UsersList from "../pages/UsersList"
 
 export const privateRoutes = [
     { path: '/events', element: EventPage},
     { path: '/createEvent', element: CreateEventComponent},
-    { path: '/users', element: UserPage},
+    { path: '/users', element: UsersList},
     { path: "/events/:id", element: EventIDPage },
     { path: "/editEvent/:id", element: EditEventPage },
     { path: "/applicationsEvent/:id", element: ApplicationPage },

@@ -288,7 +288,7 @@ input:focus, .inputWrong:focus {
 }
 
 .form {
-  height: 100vh;
+  min-height: 720px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -298,6 +298,10 @@ input:focus, .inputWrong:focus {
 }
 
 .form-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  min-height: 720px;
   height: 100vh;
   width: 100%;
   background-image: url('./imgs/line4.png'), url('./imgs/line3.png');

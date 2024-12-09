@@ -53,7 +53,7 @@ const EventPage = () => {
         mb={6}
         alignSelf='flex-start'
       >
-        <Heading color='black' as="h1" size="lg">
+        <Heading color='black' as="h1" size={{base:'md', md:"lg"}}>
           Мероприятия
         </Heading>
         { store.user == 'admin' && <Button

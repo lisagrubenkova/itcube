@@ -15,26 +15,30 @@ const Menu = () => {
           <Flex gap={6}>
             <Link to="/users">
               <Flex align="center" _hover={{ color: "teal.600" }} color="black" spaceX='1'>
-                <Text ml={2} fontWeight="medium">
+                <Text>
                   Участники
                 </Text>
+                <Box display={{ base: "none", md: "block" }}>
                 <FiUsers/>
+                </Box>
               </Flex>
             </Link>
 
             <Link to="/events">
               <Flex align="center" _hover={{ color: "teal.600" }} color="black" spaceX='1'>
-                <Text ml={2} fontWeight="medium">
+                <Text>
                   Мероприятия
                 </Text>
+                <Box display={{ base: "none", md: "block" }}>
                 <FiCalendar/>
+                </Box>
               </Flex>
             </Link>
           </Flex>
         )}
 
           <Flex align="center" >
-          <Button size="lg"
+          <Button 
           fontWeight="medium" 
           _hover={{ bg: "gray.600", color: "white" }}
           colorPalette='black'
@@ -42,7 +46,9 @@ const Menu = () => {
             navigate('/login')}
           }>
              <Text>Выйти</Text>
+             <Box display={{ base: "none", md: "block" }}>
              <FiLogOut />
+             </Box>
          </Button>
           </Flex>
       </Flex>

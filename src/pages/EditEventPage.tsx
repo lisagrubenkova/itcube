@@ -20,6 +20,8 @@ const EditEventPage = () => {
   const [stages, setStages] = useState<StageResponse[]>([])
   const [edited, setEdited] = useState<number>()
   const [updateMessage, setUpdateMessage] = useState('')
+  // const [eventName, setEventName] = useState('')
+  // const [eventDesc, setEventDesc] = useState('')
  async function fetchEvent(id: string) {
     try {
       const response = await EventService.getEvent(id, false)

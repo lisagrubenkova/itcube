@@ -12,6 +12,9 @@ const ApplicationItem = (props:any) => {
         <Text>
             {props.props.participant.first_name} {props.props.participant?.second_name} {props.props.participant.last_name} 
         </Text>
+        <Text>
+            <b>Этап:</b>{props.props.event.stage.name} 
+        </Text>
         </VStack>
         <Checkbox value={props.props.id}/>
     </Flex>

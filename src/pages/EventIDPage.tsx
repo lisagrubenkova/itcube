@@ -1,4 +1,4 @@
-import { Box, Button, Heading, HStack, Input, Separator, VStack, Text, ProgressCircleRoot} from '@chakra-ui/react'
+import { Box, Button, Heading, Input, Separator, VStack, Text, ProgressCircleRoot, Flex} from '@chakra-ui/react'
 import EventService from '../services/EventService'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
@@ -100,7 +100,7 @@ const EventIDPage = () => {
         </Text>
       )}
 
-       <HStack justify="end" spaceX="2" m={8}>
+       <Flex spaceX={{base:'0', md:'2'}} spaceY={{base:'2', md:'0'}} direction={{ base: "column", md: "row" }} justify='end' m={8}>
        { store.user == 'admin' && <Link to={`/editEvent/${params.id}`}>
           <Button colorPalette='blue' variant='surface'>
             Редактировать
@@ -110,8 +110,8 @@ const EventIDPage = () => {
         }}>
           { showParticipants ? 'Скрыть участников' : 'Посмотреть участников' }
         </Button>
-      </HStack>
-      {showParticipants && <Box ref={participantsSectionRef} minH='80vh' spaceX='4' ml='6' mr='6'>
+      </Flex>
+      {showParticipants && <Box ref={participantsSectionRef} minH='80vh' spaceX='4' ml={{base:'0', md:'6'}} mr={{base:'0', md:'6'}}>
         <Separator/>
         <Input
             color='black'

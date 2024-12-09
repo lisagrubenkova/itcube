@@ -14,5 +14,14 @@ participant: {
         last_name: string,
         second_name: string,
         admin_comment: string
+    },
+event: {
+    id: number,
+    name: 'string',
+    stage: {
+        id: number,
+        name: string,
+        description: string
     }
+}
 }
