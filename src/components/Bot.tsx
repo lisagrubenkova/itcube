@@ -4,7 +4,7 @@ const Bot = () => {
   return (
    <Box>
     <Flex w='100%' justify="center" >
-    <Link href='https://t.me/assistant_it_cube_bot'>Урааа переходи в бота</Link>
+    <Link href='https://t.me/it_cube_events_bot'>Урааа переходи в бота</Link>
     </Flex>
    </Box>
   )
