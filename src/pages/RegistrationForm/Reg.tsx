@@ -171,7 +171,7 @@ const Reg = () => {
           <div className='qr-img-container'>
           <img src={qr} className='qr-img'/>
           </div>
-          <a href='' className='tg-link'>ссылка на ТГ-бота</a>
+          <a href='https://t.me/it_cube_events_bot' className='tg-link'>ссылка на ТГ-бота</a>
         </div>
       </div>
     )
