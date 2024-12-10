@@ -122,7 +122,7 @@ const EventIDPage = () => {
             mt={4}
           />
           {filteredParticipants.length > 0 ? (
-            filteredParticipants.map((participant) => (
+            filteredParticipants.map((participant) => (!participant.deleted_at &&
             <ParticipantCard
             key={participant.participant_identification_number}
             participant={participant}
