@@ -5,11 +5,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Checkbox } from '../components/ui/checkbox';
 import { AppResponse } from '@/models/response/AppResponse';
 import { MdArrowBack } from 'react-icons/md';
+import { ProgressCircleRing, ProgressCircleRoot } from '../components/ui/progress-circle';
 
 const ApplicationPage = () => {
   const params = useParams();
   const navigate = useNavigate()
   const [apps, setApps] = useState<AppResponse[]>([]);
+  const [isLoading, setIsLoading] = useState(false)
   const [selectedApps, setSelectedApps] = useState<number[]>([]);
 
   async function setApplications(ids:number[]) {
@@ -24,10 +26,13 @@ const ApplicationPage = () => {
 
   async function fetchApps(id: string) {
     try {
+      setIsLoading(true)
       const response = await ApplicationService.getApplications(id);
       setApps(response.data.applications);
     } catch (e) {
       console.log('Ошибка загрузки заявок', e);
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -44,6 +49,12 @@ const ApplicationPage = () => {
   };
 
   return (
+    isLoading ? 
+    <Flex h='100vh' alignItems='center' justifyContent="center">
+  <ProgressCircleRoot alignSelf='center' value={null} size="sm">
+    <ProgressCircleRing cap="round" />
+  </ProgressCircleRoot>
+  </Flex> :
     <Flex direction="column" align="center" w="100%" p="6">
       <Button alignSelf='flex-start' variant="outline" onClick={() => navigate(-1)}>
           <MdArrowBack />

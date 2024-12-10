@@ -5,10 +5,12 @@ import { Checkbox } from '../components/ui/checkbox';
 import { ReserveResponse } from '../models/response/ReserveResponse';
 import ReserveService from '../services/ReserveService';
 import { MdArrowBack } from 'react-icons/md';
+import { ProgressCircleRing, ProgressCircleRoot } from '../components/ui/progress-circle';
 
 const ReservePage = () => {
   const params = useParams();
   const navigate = useNavigate()
+  const [isLoading, setIsLoading] = useState(false)
   const [apps, setApps] = useState<ReserveResponse[]>([]);
   const [selectedApps, setSelectedApps] = useState<number[]>([]);
 
@@ -24,11 +26,14 @@ const ReservePage = () => {
 
   async function fetchApps(id: string) {
     try {
+      setIsLoading(true)
       const response = await ReserveService.getReserve(id);
       console.log(response.data)
       setApps(response.data);
     } catch (e) {
       console.log('Ошибка загрузки заявок', e);
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -45,6 +50,12 @@ const ReservePage = () => {
   };
 
   return (
+    isLoading ? 
+    <Flex h='100vh' alignItems='center' justifyContent="center">
+  <ProgressCircleRoot alignSelf='center' value={null} size="sm">
+    <ProgressCircleRing cap="round" />
+  </ProgressCircleRoot>
+  </Flex> :
     <Flex direction="column" align="center" w="100%" p="6">
       <Button alignSelf='flex-start' variant="outline" onClick={() => navigate(-1)}>
           <MdArrowBack />
