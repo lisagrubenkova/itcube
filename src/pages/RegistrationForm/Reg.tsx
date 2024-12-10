@@ -84,7 +84,7 @@ const Reg = () => {
             placeholder=" "
             {...register('tg_username', {required: 'Введите ник',
               pattern: {
-                value: /^[a-zA-Z0-9]/,
+                value: /^[a-zA-Z0-9_]{5,32}$/,
                 message: 'Введите ник без дополнительных символов'
               }
             })}

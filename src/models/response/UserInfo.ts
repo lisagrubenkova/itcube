@@ -15,5 +15,6 @@ export interface UserInfo {
     place_of_study_or_work: string | null;
     is_vip: boolean;
     date_of_birth: string;
-    admin_comment: string
+    admin_comment: string;
+    tg_username: string
 }

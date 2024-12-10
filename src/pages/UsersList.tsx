@@ -78,7 +78,7 @@ const UsersList = () => {
           align="stretch"
         >
           {filteredUsers.length > 0 && !isLoading ? (
-            filteredUsers.map((user) => (
+            filteredUsers.map((user) => ( !user.deleted_at &&
                 <Box
                     borderWidth="1px"
                     borderRadius="md"

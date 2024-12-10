@@ -29,7 +29,8 @@ const UserIDPage = () => {
     place_of_study_or_work: user.place_of_study_or_work,
     date_of_birth: user.date_of_birth,
     is_vip: user.is_vip,
-    admin_comment: user.admin_comment
+    admin_comment: user.admin_comment,
+    tg_username: user.tg_username
     }
   });
 
@@ -117,6 +118,9 @@ return (
                 <b>Telegram ID:</b> {user.tg_id || 'Нет данных'}
               </Text>
               <Text>
+                <b>Telegram ник:</b> {user.tg_username || 'Нет данных'}
+              </Text>
+              <Text>
                 <b>Место учёбы или работы:</b>{' '}
                 {user.place_of_study_or_work || 'Не указано'}
               </Text>
@@ -152,7 +156,8 @@ return (
                   place_of_study_or_work: user.place_of_study_or_work,
                   date_of_birth: user.date_of_birth,
                   is_vip: user.is_vip,
-                  admin_comment: user.admin_comment
+                  admin_comment: user.admin_comment,
+                  tg_username: user.tg_username
                 })
             }}>
           Редактировать <MdModeEdit />
@@ -195,6 +200,9 @@ return (
                   </Field>
                   <Field label='Место учебы или работы'>
                   <Input {...register("place_of_study_or_work", { required: true })} />
+                  </Field>
+                  <Field label='Ник в телеграме'>
+                  <Input {...register("tg_username", { required: false })} />
                   </Field>
                   <Field label='Комментарий'>
                   <Input {...register("admin_comment", { required: false })} />

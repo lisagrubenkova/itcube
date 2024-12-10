@@ -7,5 +7,6 @@ export interface UpdateUser {
     last_name: string;
     place_of_study_or_work: string | null;
     admin_comment: string;
-    is_vip: boolean
+    is_vip: boolean;
+    tg_username: string
 }
