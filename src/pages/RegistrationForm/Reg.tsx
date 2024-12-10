@@ -163,6 +163,20 @@ const Reg = () => {
       </form>
       </div>
     </div>
+    <p className='contacts'>Возникли проблемы? </p>
+    <div className='contacts'>
+    
+      <div className='contacts-columns'>
+      <p>Напишите:</p>
+      <a href='https://t.me/adm_it_cube'>@adm_it_cube</a>
+      <a href='https://t.me/ad_itcube'>@ad_itcube</a>
+      </div>
+      <div  className='contacts-columns'>
+      <p>Или позвоните:</p>
+      <a href='tel:+79135043377'>+7 913 504 3377</a>
+      <a href='tel:+79135043300'>+7 913 504 3300</a>
+      </div>
+    </div>
     </div> )
     : (
       <div>

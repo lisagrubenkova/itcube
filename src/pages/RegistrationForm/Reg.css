@@ -420,6 +420,26 @@ input:focus, .inputWrong:focus {
   width: var(--width);
 }
 
+.contacts {
+  background: #000;
+  display: flex;
+  flex-direction: row;
+  color: var(--color-base);
+  font-family: var(--font-family-base);
+  justify-content: space-between;
+  max-width: 360px;
+  margin: 10px;
+}
+
+.contacts-columns {
+  display: flex;
+  flex-direction: column;
+}
+
+.contacts a:hover {
+  color: var(--color-accent)
+}
+
 @keyframes App-logo-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
