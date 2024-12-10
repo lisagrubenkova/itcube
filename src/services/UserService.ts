@@ -25,6 +25,10 @@ export default class UserService {
     }
 
     static async getUsers() {
-        return $api.get(`/user/list/`)
+        return $api.get(`/user/list/`, {
+            params: {
+                limit: 100
+            }
+        })
     }
 }
