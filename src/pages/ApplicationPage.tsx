@@ -48,6 +48,17 @@ const ApplicationPage = () => {
     );
   };
 
+  async function AppToReserve(id: number) {
+    try {
+      await ApplicationService.appToReserve(id)
+      if (params.id) {
+        fetchApps(params.id);
+      }
+      
+  } catch (e) {
+      console.log(e.message)
+  }
+  }
   return (
     isLoading ? 
     <Flex h='100vh' alignItems='center' justifyContent="center">
@@ -92,6 +103,7 @@ const ApplicationPage = () => {
                 <Text>
             <b>Этап: </b>{app.event.stage.name} 
         </Text>
+        <Button colorPalette='red' variant='surface' onClick={() => {AppToReserve(app.id)}}>В резерв</Button>
               </VStack>
               <Checkbox
                 value={String(app.id)}

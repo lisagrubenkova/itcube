@@ -1,14 +1,14 @@
 import React, { useState } from "react";
-import { Box, Button, Text, Flex, Badge, VStack } from "@chakra-ui/react";
+import { Box, Button, Text, Flex, VStack, Badge } from "@chakra-ui/react";
 import { DialogRoot, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogBody, DialogFooter, DialogCloseTrigger, DialogActionTrigger } from "../components/ui/dialog";
 import VisitService from "../services/VisitService";
-import { UserInfo } from "../models/response/UserInfo";
 import { VisitResponse } from "../models/response/VisitResponse";
 import { VisitMarks } from "../models/VisitMarks";
 import { Checkbox } from "./ui/checkbox";
+import { Participant } from "../models/response/VisitList";
 
 interface ParticipantCardProps {
-  participant: UserInfo;
+  participant: Participant;
   eventId: string;
 }
 
@@ -38,7 +38,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({ participant, eventId 
       console.error("Ошибка при отправке данных:", error);
     }
   };
-  // Функция для обработки "Отметить"
+
   const handleMarkVisit = async () => {
     try {
       const response = await VisitService.getVisit(String(participant.participant_identification_number), eventId);
@@ -78,9 +78,9 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({ participant, eventId 
       <Text fontSize="sm" color="gray.500">
         <b>Комментарий админа: </b>{participant.admin_comment || "Комментарий не указан"}
       </Text>
-      <Text fontSize="sm" color="gray.500">
+      {/* <Text fontSize="sm" color="gray.500">
         <b>Номер телефона: </b>{participant.phone_number || "Телефон не указан"}
-      </Text>
+      </Text> */}
       <Text fontSize="sm" color="gray.500">
         <b>Тип: </b>{participant.type == 'adult' ? 'Взрослый' : participant.type == 'schoolboy' ? 'Школьник' : participant.type == 'student' ? 'Студент' : 'Не указано'}
       </Text>

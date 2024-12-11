@@ -16,6 +16,10 @@ export default class ApplicationService {
         return $api.post(`/application/confirm/`, id)
     }
 
+    static async appToReserve(id: number) {
+        return $api.delete(`/application/${id}/move_to_reserve/`)
+    }
+
     static async getApplications(event_id?: string, participant_id?: number, sort_by_date?: boolean, sort_by_date_deleted_at?: boolean, date_start?: string, date_end?: string, limit?: number, page?: number) {
         return $api.get(`/application/list/`, {
             params: {
@@ -30,4 +34,6 @@ export default class ApplicationService {
             }
         })
     }
+
+
 }

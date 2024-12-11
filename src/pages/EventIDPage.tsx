@@ -7,9 +7,10 @@ import { StageResponse } from '@/models/response/StageResponse'
 import { ProgressCircleRing } from '../components/ui/progress-circle'
 import { useContext } from 'react'
 import { Context } from '../main'
-import { UserInfo } from '../models/response/UserInfo'
 import { MdArrowBack } from 'react-icons/md'
 import ParticipantCard from '../components/ParticipantCard'
+import VisitService from '../services/VisitService'
+import { Participant } from '../models/response/VisitList'
 
 const EventIDPage = () => {
     const params = useParams()
@@ -17,12 +18,22 @@ const EventIDPage = () => {
     const [event, setEvent] = useState<CreateEvent>()
     const {store} = useContext(Context)
     const [stages, setStages] = useState<StageResponse[]>([])
-    const [participants, setParticipants] = useState<UserInfo[]>([])
+    const [participants, setParticipants] = useState<Participant[]>([])
     const [showParticipants, setShowParticipants] = useState<boolean>(false)
     const [searchQuery, setSearchQuery] = useState<string>('');
     const participantsSectionRef = useRef<HTMLDivElement | null>(null);
-    const handleShowParticipants = () => {
-      setShowParticipants(!showParticipants);
+    const [count, setCount] = useState<number>()
+
+    const fetchParticipants = async (status: boolean) => {
+      try {
+        const response = await VisitService.getVisits(params.id!, status)
+        console.log(response.data)
+        setParticipants(response.data.participant);
+        setCount(response.data.count)
+        setShowParticipants(true); 
+      } catch (error) {
+        console.error('Ошибка загрузки участников:', error);
+      }
     };
 
     useEffect(() => {
@@ -30,12 +41,12 @@ const EventIDPage = () => {
         participantsSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, [showParticipants]);
+
     async function fetchEvent(id: string) {
       try {
         const response = await EventService.getEvent(id, true)
         setEvent(response.data.events)
         setStages(response.data.events.stages)
-        setParticipants(response.data.users)
       } catch (e) {
         console.log(e)
       }
@@ -106,12 +117,20 @@ const EventIDPage = () => {
             Редактировать
           </Button>
         </Link>}
-        <Button colorPalette='green' variant='surface' onClick={() => {handleShowParticipants()
+        {/* <Button colorPalette='green' variant='surface' onClick={() => {handleShowParticipants()
         }}>
           { showParticipants ? 'Скрыть участников' : 'Посмотреть участников' }
+        </Button> */}
+         <Button colorPalette="green" variant="surface" onClick={() => fetchParticipants(true)}>
+          Кто уже пришел
+        </Button>
+        <Button colorPalette="red" variant="surface" onClick={() => fetchParticipants(false)}>
+          Кто еще не пришел
         </Button>
       </Flex>
-      {showParticipants && <Box ref={participantsSectionRef} minH='80vh' spaceX='4' ml={{base:'0', md:'6'}} mr={{base:'0', md:'6'}}>
+      {showParticipants && <Box ref={participantsSectionRef} minH='80vh' ml={{base:'0', md:'6'}} mr={{base:'0', md:'6'}}>
+        <Separator/>
+        <Text m='6'><b>Всего: </b> {count}</Text>
         <Separator/>
         <Input
             color='black'
@@ -122,9 +141,9 @@ const EventIDPage = () => {
             mt={4}
           />
           {filteredParticipants.length > 0 ? (
-            filteredParticipants.map((participant) => (!participant.deleted_at &&
+            filteredParticipants.map((participant) => (
             <ParticipantCard
-            key={participant.participant_identification_number}
+            key={participant.id}
             participant={participant}
             eventId={String(params.id)}
           />
