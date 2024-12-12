@@ -30,9 +30,9 @@ const Reg = () => {
   const submit: SubmitHandler<CreateParticipant> = async (data) => {
     console.log(data)
     const response = await AuthService.registrationParticipant(data)
-    if (response.status == 200) {
+    if (response.status == 200 || response.status == 409) {
       setSent(true)
-    } 
+    }
   }
 
   return (
