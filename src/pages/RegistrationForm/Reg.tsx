@@ -28,10 +28,14 @@ const Reg = () => {
   const typeError = formState.errors['type']?.message
 
   const submit: SubmitHandler<CreateParticipant> = async (data) => {
-    console.log(data)
+    try {
     const response = await AuthService.registrationParticipant(data)
     if (response.status == 200 || response.status == 409) {
       setSent(true)
+    } } catch (e) {
+      if (e.status == 409) {
+        setSent(true)
+      } 
     }
   }
 
