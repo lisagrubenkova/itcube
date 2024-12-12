@@ -11,6 +11,8 @@ import { MdArrowBack } from 'react-icons/md'
 import ParticipantCard from '../components/ParticipantCard'
 import VisitService from '../services/VisitService'
 import { Participant } from '../models/response/VisitList'
+import { DialogActionTrigger, DialogBody, DialogCloseTrigger, DialogContent, DialogFooter, DialogHeader, DialogRoot, DialogTitle, DialogTrigger } from '../components/ui/dialog'
+import ApplicationService from '../services/ApplicationService'
 
 const EventIDPage = () => {
     const params = useParams()
@@ -23,6 +25,8 @@ const EventIDPage = () => {
     const [searchQuery, setSearchQuery] = useState<string>('');
     const participantsSectionRef = useRef<HTMLDivElement | null>(null);
     const [count, setCount] = useState<number>()
+    const [participantId, setParticipantId] = useState<string>()
+    const [succesMessage, setSuccesMessage] = useState<string>()
 
     const fetchParticipants = async (status: boolean) => {
       try {
@@ -33,6 +37,18 @@ const EventIDPage = () => {
         setShowParticipants(true); 
       } catch (error) {
         console.error('Ошибка загрузки участников:', error);
+      }
+    };
+
+    const addParticipantToStage = async (stageId:number, eventId:number, participantId:number) => {
+      try {
+        console.log(eventId, stageId, participantId)
+        await ApplicationService.addParticipant(eventId, stageId, participantId);
+        setParticipantId(""); // Очистка поля после успешного добавления
+        setSuccesMessage('Участник был успешно добавлен!')
+      } catch (error) {
+        console.log(error);
+        
       }
     };
 
@@ -102,6 +118,42 @@ const EventIDPage = () => {
               <Text fontSize="sm" color="gray.600" mb={2}>
                 <b>Максимальное количество участников:</b> {stage.max_participants}
               </Text>
+              <DialogRoot role="alertdialog">
+                <DialogTrigger asChild>
+                <Button colorPalette="green" variant="surface" onClick={() => {setSuccesMessage('')}}>
+                    Добавить пользователя
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Добавить пользователя</DialogTitle>
+                  </DialogHeader>
+                  <DialogBody>
+                  <Input
+                    type='number'
+                    placeholder="Введите ID участника"
+                    value={participantId}
+                    onChange={(e) => setParticipantId(e.target.value)}
+                    mb={4}
+                  />
+                  </DialogBody>
+                  <DialogFooter>
+                    <DialogActionTrigger asChild>
+                      <Button variant="outline">Отмена</Button>
+                    </DialogActionTrigger>
+                    <Button onClick={ () => {
+                      if (participantId) {
+                        addParticipantToStage(stage.id, Number(params.id!), Number(participantId));
+                      } else {
+                        alert('Введите ID участника');
+                      }
+                    }}>Добавить участника</Button>
+                    <Text color='green' fontSize='12px'>{succesMessage}</Text>
+                  </DialogFooter>
+                  <DialogCloseTrigger />
+                </DialogContent>
+              </DialogRoot>
+              
             </Box>
           ))}
         </VStack>
@@ -117,10 +169,6 @@ const EventIDPage = () => {
             Редактировать
           </Button>
         </Link>}
-        {/* <Button colorPalette='green' variant='surface' onClick={() => {handleShowParticipants()
-        }}>
-          { showParticipants ? 'Скрыть участников' : 'Посмотреть участников' }
-        </Button> */}
          <Button colorPalette="green" variant="surface" onClick={() => fetchParticipants(true)}>
           Кто уже пришел
         </Button>
