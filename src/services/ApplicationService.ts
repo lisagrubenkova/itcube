@@ -29,7 +29,7 @@ export default class ApplicationService {
                 sort_by_date_deleted_at: sort_by_date_deleted_at,
                 date_start: date_start,
                 date_end: date_end,
-                limit: limit,
+                limit: 100,
                 page: page
             }
         })
