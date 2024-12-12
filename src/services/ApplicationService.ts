@@ -37,7 +37,7 @@ export default class ApplicationService {
 
     static async addParticipant(event_id: number, stage_id: number, participant_id: number) {
         console.log(event_id, participant_id, stage_id)
-        return $api.post(`application/hard_add`, {}, {
+        return $api.post(`application/hard_add/`, {}, {
             params: {
                 event_id: event_id,
                 stage_id: stage_id,
